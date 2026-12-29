@@ -14,7 +14,7 @@
 ## Install
 
 ```sh
-npm install https://github.com/anything-that-has-blood/bloodicons/releases/download/v0.1.0/bloodicons-0.1.0.tgz
+npm install https://github.com/anything-that-has-blood/bloodicons/releases/download/v0.1.1/bloodicons-0.1.1.tgz
 ```
 
 ## React
@@ -82,6 +82,8 @@ icon("lock", "password, private")
 blood test
 sh scripts/build.sh   # svg/, the package in dist/, the website in out/pages/
 ```
+
+The build needs `wasm-ld`, a part of LLVM's lld. The website is Blood too: `src/page.blood` writes the HTML, and `src/browser.blood` runs in the browser as WebAssembly.
 
 ## Licence
 

@@ -1,0 +1,47 @@
+/// The JavaScript of the website. WebAssembly cannot reach a page, so this sends events to it and carries out what comes back.
+namespace bloodicons
+
+pub const PAGE_JS: str = r#"// Written by bloodicons. What the page does is in src/browser.blood.
+const $ = id => document.getElementById(id), dark = matchMedia("(prefers-color-scheme: dark)"), small = matchMedia("(max-width: 900px)")
+const ready = WebAssembly.instantiateStreaming(fetch("bloodicons.wasm")).then(({ instance: { exports: e } }) => {
+  e.__wasm_call_ctors?.()
+  return { e, desk: e.bi_new() }
+})
+const put = (e, s) => { const b = new TextEncoder().encode(s), p = e.blood_alloc(b.length || 1, 16) >>> 0; new Uint8Array(e.memory.buffer, p, b.length).set(b); return [p, b.length] }
+const act = {
+  text: (id, v) => $(id).textContent = v,
+  html: (id, v) => $(id).innerHTML = v,
+  value: (id, v) => $(id).value = v,
+  attr: (id, k, v) => $(id).setAttribute(k, v),
+  style: (id, k, v) => $(id).style.setProperty(k, v),
+  class: (id, k, v) => $(id).classList.toggle(k, !!v),
+  on: (id, k) => $(id)[k] = true,
+  off: (id, k) => $(id)[k] = false,
+  focus: id => $(id).focus(),
+  top: id => $(id).scrollTop = 0,
+  wait: (name, v, ms) => setTimeout(send, +ms, name, v),
+  copy: (id, v) => (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => send("copied", id), () => send("failed", id)),
+}
+async function send(name, value = "") {
+  let w
+  try { w = await ready } catch { $("lost").hidden = false; return }
+  const { e, desk } = w, a = put(e, name), b = put(e, value), n = e.bi_event(desk, ...a, ...b) >>> 0
+  e.blood_free(...a); e.blood_free(...b)
+  if (!n) return
+  const p = e.blood_alloc(n, 16) >>> 0
+  e.bi_answer(desk, p, n)
+  const answer = new TextDecoder().decode(new Uint8Array(e.memory.buffer, p, n))
+  e.blood_free(p, n)
+  for (const r of answer.split("\x1e")) { const [op, ...rest] = r.split("\x1f"); act[op](...rest) }
+}
+addEventListener("click", ev => { const b = ev.target.closest("[data-e]"); if (b && b.tagName !== "INPUT") send(b.dataset.e, b.dataset.v) })
+addEventListener("input", ev => send(ev.target.dataset.e, ev.target.value))
+addEventListener("keydown", ev => { if (ev.key === "Escape") send("close") })
+const where = () => { const use = location.hash === "\u0023use"; for (const a of $("nav").children) a.toggleAttribute("aria-current", false); $(use ? "n-use" : "n-icons").setAttribute("aria-current", "page") }
+addEventListener("hashchange", where)
+small.onchange = () => send("small", "" + small.matches)
+dark.onchange = () => { if (!document.documentElement.dataset.look) send("dark", "" + dark.matches) }
+where(); small.onchange(); dark.onchange()
+// What the browser kept in the fields from before.
+if ($("q").value) send("search", $("q").value)
+"#

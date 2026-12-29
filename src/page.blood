@@ -1,0 +1,129 @@
+/// The website: one HTML page with all icons in it.
+namespace bloodicons
+
+pub const SITE: str = "https://anything-that-has-blood.github.io/bloodicons"
+pub const REPOSITORY: str = "https://github.com/anything-that-has-blood/bloodicons"
+
+pub const FAVICON: str = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"#d4102c\" d=\"M12 2.2c.5 0 .9.2 1.2.6C16 6.3 19 10.3 19 14.5a7 7 0 0 1-14 0c0-4.2 3-8.2 5.8-11.7.3-.4.7-.6 1.2-.6Z\"/></svg>\n"
+
+priv fn escape(text: str) -> str { text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;") }
+
+pub fn title_case(word: str) -> str { "${word[0..1].upper()}${word[1..word.len()]}" }
+
+pub fn category_names() -> Vec<str> { [g.name.clone() for g in groups()] }
+
+/// Finds an icon that the page itself uses.
+priv fn drawn(all: [Group], name: str, size: str) -> str {
+    for group in all {
+        for icon in group.icons {
+            if icon.name == name {
+                return icon.inline("width=\"$size\" height=\"$size\" aria-hidden=\"true\"")
+            }
+        }
+    }
+    ""
+}
+
+/// What a button sends to src/browser.blood.
+priv struct Event { name: str, value: str }
+
+priv fn on(name: str, value: str) -> Event { Event { name: name.clone(), value: value.clone() } }
+
+priv fn button(id: str, event: Event, more: str, inside: str) -> str {
+    "<button id=\"$id\" data-e=\"${event.name}\" data-v=\"${escape(event.value)}\"$more>$inside</button>"
+}
+
+priv fn pressed(on: bool) -> str { if on { " aria-pressed=\"true\"" } else { " aria-pressed=\"false\"" } }
+
+priv fn part(title: str, text: str, codes: [str]) -> str {
+    let out = "<div><h2>$title</h2><p>$text</p>"
+    for c in codes {
+        out.push("<pre>${escape(c)}</pre>")
+    }
+    out.push("</div>")
+    out
+}
+
+priv fn use_page() -> str {
+    let parts: Vec<str> = [
+        part("React", "Install the package, then import the icons you need. The others stay out of your bundle.", ["npm install $REPOSITORY/releases/download/v$VERSION/bloodicons-$VERSION.tgz", "import { Trash2 } from \"bloodicons\"\nimport \"bloodicons/motion.css\"\n\n<Trash2 size={24} solid=\"crimson\" motion=\"hover\" />"]),
+        part("Without React", "Copy an SVG from this site into your HTML. In an img element it cannot take your colours.", ["<link rel=\"stylesheet\" href=\"$SITE/motion.css\">\n\n<svg class=\"bloodicons\" data-move=\"ring\" data-motion=\"hover\">…</svg>"]),
+        part("Colour", "Icons take the text colour, in light and dark. The solid part can have a colour of its own, for one icon or a whole page.", [":root { --bloodicons-solid: crimson }"]),
+        part("Movement", "Plays on hover, always or once. Hover also works on the button or link around the icon. With reduced motion, only loaders move, slowly.", ["<LoaderCircle title=\"Loading\" />"]),
+    ]
+    "<main id=\"use\"><div class=\"in\"><h1>Install and use</h1><div class=\"cols\">${std.text.join(parts, "\n")}</div></div></main>"
+}
+
+priv fn panel(all: [Group]) -> str {
+    let c = Choice.first()
+    let icon = all[0].icons[0].clone()
+    for group in all {
+        for i in group.icons {
+            if i.name == c.pick {
+                icon = i.clone()
+            }
+        }
+    }
+    let out = "<aside id=\"side\" aria-label=\"Selected icon\"><div id=\"pic\">${icon.inline("${icon.motion(c.motion)}width=\"112\" height=\"112\" aria-hidden=\"true\"")}</div>"
+    out.push(button("close", on("close", ""), " aria-label=\"Close\"", drawn(all, "x", "20")))
+    out.push("<div><div id=\"name\">${icon.name}</div><div id=\"tags\">${icon.about()}</div></div><div class=\"sets\">")
+    out.push("<div class=\"line\"><span>Movement</span><div class=\"seg\" role=\"group\" aria-label=\"Movement\">")
+    for m in ["none", "hover", "always"] {
+        out.push(button("m-$m", on("motion", m), pressed(m == c.motion), title_case(m)))
+    }
+    out.push("</div></div>\n<div class=\"line\"><span>Solid part</span><div class=\"dots\" role=\"group\" aria-label=\"Colour of the solid part\">")
+    let names = ["Text colour", "Red", "Blue", "Green"]
+    for i in 0..COLOURS.len() {
+        let colour = COLOURS[i]
+        let shown = if colour == "" { "var(--ink)" } else { colour }
+        out.push(button("c-${colour_id(colour)}", on("solid", colour), "${pressed(colour == c.solid)} aria-label=\"${names[i]}\"", "<u style=\"--c:$shown\"></u>"))
+    }
+    out.push("<label id=\"ownl\" style=\"--c:${c.own}\"><u></u><input type=\"color\" id=\"own\" data-e=\"own\" value=\"${c.own}\" aria-label=\"Your own colour\"></label></div></div>\n")
+    out.push("<label class=\"line\"><span>Size</span><input type=\"range\" id=\"size\" data-e=\"size\" min=\"16\" max=\"64\" step=\"4\" value=\"${c.size}\" autocomplete=\"off\"><output id=\"px\">${c.size} px</output></label></div>\n")
+    out.push("<pre id=\"code\">${escape(icon.react(c))}</pre><div class=\"foot\"><p id=\"fail\" role=\"alert\" hidden>The browser blocked copying. Select the code above.</p><div class=\"btns\">")
+    out.push(button("copy-react", on("copy", "react"), " class=\"btn\"", "<span class=\"w\">Copy React</span><span class=\"d\">Copied</span>"))
+    out.push(button("copy-svg", on("copy", "svg"), " class=\"btn two\"", "<span class=\"w\">Copy SVG</span><span class=\"d\">Copied</span>"))
+    out.push("</div></div></aside>")
+    out
+}
+
+pub fn page_html() -> str {
+    let all = groups()
+    let c = Choice.first()
+    let total = 0u64
+    for g in all {
+        total = total + g.icons.len()
+    }
+    let about = "$total line icons for the web with a solid part that can have its own colour and move. React components and plain SVG, with the names of Lucide."
+    let out = "<!DOCTYPE html>\n<html lang=\"en\" id=\"root\"><head><meta charset=\"utf-8\"><title>Bloodicons: line icons that move</title>\n<meta name=\"viewport\" content=\"width=device-width\">\n<meta name=\"description\" content=\"$about\">\n<meta property=\"og:title\" content=\"Bloodicons\"><meta property=\"og:description\" content=\"$about\"><meta property=\"og:image\" content=\"$SITE/hero.png\"><meta name=\"twitter:card\" content=\"summary_large_image\">\n<link rel=\"icon\" href=\"favicon.svg\"><link rel=\"stylesheet\" href=\"https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap\"><link rel=\"stylesheet\" href=\"motion.css\"><style>\n$PAGE_CSS\n</style><link rel=\"preload\" href=\"bloodicons.wasm\" as=\"fetch\" crossorigin><script type=\"module\" src=\"page.js\"></script></head><body>\n"
+    out.push("<header class=\"top\" id=\"top\"><span class=\"logo\">${drawn(all, "droplet", "22")}Bloodicons</span><nav id=\"nav\"><a id=\"n-icons\" href=\"#\" aria-current=\"page\">Icons</a><a id=\"n-use\" href=\"#use\"><span class=\"lg\">Install and use</span><span class=\"sm\">Use</span></a></nav><a class=\"gh\" href=\"$REPOSITORY\">GitHub</a>")
+    out.push(button("look", on("look", ""), " aria-label=\"Switch between light and dark\"", drawn(all, "contrast", "20")))
+    // The usage comes first, so that the style can hide the icons when the address asks for it.
+    out.push("</header>\n${use_page()}\n<main class=\"a\" id=\"icons\" style=\"--s:${c.size}px;--bloodicons-solid:${c.solid}\"><div id=\"cats\" role=\"group\" aria-label=\"Category\">")
+    out.push(button("k-all", on("category", "all"), pressed(true), "All<span>$total</span>"))
+    for g in all {
+        out.push(button("k-${g.name}", on("category", g.name), pressed(false), "${title_case(g.name)}<span>${g.icons.len()}</span>"))
+    }
+    out.push("</div>\n<div class=\"mid\" id=\"mid\"><div class=\"find\"><label class=\"search\">${drawn(all, "search", "20")}<input type=\"search\" id=\"q\" data-e=\"search\" placeholder=\"Search icons\" aria-label=\"Search icons\" autocomplete=\"off\"><span id=\"count\" aria-live=\"polite\">${count_text(total)}</span></label></div>\n")
+    out.push("<p id=\"lost\" role=\"alert\" hidden>Search and copying did not load. Reload the page to try again.</p>\n<div id=\"list\">")
+    for g in all {
+        out.push("<section id=\"s-${g.name}\"><h2>${title_case(g.name)}</h2><div class=\"grid\">\n")
+        for i in g.icons {
+            out.push(button("i-${i.name}", on("pick", i.name), "${pressed(i.name == c.pick)} title=\"${i.name}\" aria-label=\"${i.name}\"", i.inline("${i.motion("hover")}width=\"24\" height=\"24\" aria-hidden=\"true\"")))
+            out.push("\n")
+        }
+        out.push("</div></section>\n")
+    }
+    out.push("<div id=\"none\" hidden><h2>No icons found</h2><p id=\"why\"></p>${button("clear", on("clear", ""), "", "Clear search")}</div></div></div>\n<div id=\"veil\" data-e=\"close\"></div>\n${panel(all)}</main>\n</body></html>\n")
+    out
+}
+
+test "the page has every icon once" {
+    let html = page_html()
+    for g in groups() {
+        for i in g.icons {
+            assert html.split("id=\"i-${i.name}\"").len() == 2
+        }
+    }
+    assert html.contains("&lt;Bell solid=&quot;#d4102c&quot; motion=&quot;always&quot; /&gt;")
+}

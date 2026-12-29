@@ -1,0 +1,362 @@
+/// What the website does when somebody uses it. It runs in the browser as WebAssembly.
+/// The page sends an event with a value, and gets back what to change, one instruction per record. src/connector.blood
+/// carries the instructions out and knows nothing about icons.
+namespace bloodicons
+
+/// What a person chose. `pick` is the name of the selected icon.
+pub struct Choice { pub pick: str, pub motion: str, pub solid: str, pub own: str, pub size: u64 }
+
+pub fn Choice.first() -> Choice { Choice { pick: "bell", motion: "always", solid: "#d4102c", own: "#8b3fd9", size: 24 } }
+
+pub const COLOURS: [str; 4] = ["", "#d4102c", "#1f6fe0", "#0f9d6b"]
+
+priv struct Cell { icon: Icon, category: str, shown: bool }
+
+pub struct Desk {
+    priv cells: Vec<Cell>
+    priv choice: Choice
+    priv words: str
+    priv category: str
+    priv dark: bool
+    priv small: bool
+    priv open: bool
+    /// Counts the copies, so that the end of an older one does not reset the button of a newer one.
+    priv copies: u64
+    priv out: Vec<str>
+    priv answer: str
+}
+
+pub fn Desk.new() -> Desk {
+    let cells: Vec<Cell> = []
+    for group in groups() {
+        for icon in group.icons {
+            cells.push(Cell { icon: icon.clone(), category: group.name.clone(), shown: true })
+        }
+    }
+    Desk { cells, choice: Choice.first(), words: "", category: "all", dark: false, small: false, open: false, copies: 0, out: [], answer: "" }
+}
+
+priv fn Icon.has_solid(icon: Icon) -> bool { icon.solids.len() + icon.heavies.len() > 0 }
+
+/// The React code for an icon. What is the default stays out.
+pub fn Icon.react(icon: Icon, c: Choice) -> str {
+    let out = "<${component_name(icon.name)}"
+    if c.size != 24 {
+        out.push(" size={${c.size}}")
+    }
+    if c.solid != "" && icon.has_solid() {
+        out.push(" solid=\"${c.solid}\"")
+    }
+    let usual = if icon.move_name == "spin" { "always" } else { "none" }
+    if icon.move_name != "" && c.motion != usual {
+        out.push(" motion=\"${c.motion}\"")
+    }
+    out.push(" />")
+    out
+}
+
+/// The SVG for an icon, with what a person chose.
+pub fn Icon.chosen(icon: Icon, c: Choice) -> str {
+    let colour = if c.solid != "" && icon.has_solid() { " style=\"--bloodicons-solid:${c.solid}\"" } else { "" }
+    icon.inline("${icon.motion(c.motion)}width=\"${c.size}\" height=\"${c.size}\"$colour")
+}
+
+pub fn Icon.about(icon: Icon) -> str {
+    let tags = std.text.join(icon.tags, ", ")
+    if icon.move_name == "" { "$tags. This icon does not move." } else { tags }
+}
+
+pub fn count_text(n: u64) -> str { if n == 1 { "1 icon" } else { "$n icons" } }
+
+priv fn Desk.tell(mut d: Desk, parts: Vec<str>) { d.out.push(std.text.join(parts, "\u{1f}")) }
+
+priv fn Desk.flag(mut d: Desk, id: str, name: str, on: bool) { d.tell([if on { "on" } else { "off" }, id.clone(), name.clone()]) }
+
+priv fn Desk.press(mut d: Desk, id: str, on: bool) { d.tell(["attr", id.clone(), "aria-pressed", if on { "true" } else { "false" }]) }
+
+priv fn Desk.icon(d: Desk) -> Icon {
+    for cell in d.cells {
+        if cell.icon.name == d.choice.pick {
+            return cell.icon.clone()
+        }
+    }
+    d.cells[0].icon.clone()
+}
+
+/// Shows the icons of the category that have all words in their name, category or tags.
+priv fn Desk.filter(mut d: Desk) {
+    let words = [w.clone() for w in d.words.lower().split(" ") if w.trim() != ""]
+    let n = 0u64
+    let changed: Vec<(str, bool)> = []
+    let filled: Vec<str> = []
+    for i in 0..d.cells.len() {
+        let text = "${d.cells[i].icon.name} ${d.cells[i].category} ${std.text.join(d.cells[i].icon.tags, " ")}"
+        let show = d.category == "all" || d.category == d.cells[i].category
+        for w in words {
+            show = show && text.contains(w)
+        }
+        if show {
+            n = n + 1
+            if !filled.contains(d.cells[i].category) {
+                filled.push(d.cells[i].category.clone())
+            }
+        }
+        if show != d.cells[i].shown {
+            d.cells[i].shown = show
+            changed.push((d.cells[i].icon.name.clone(), show))
+        }
+    }
+    for c in changed {
+        d.flag("i-${c.0}", "hidden", !c.1)
+    }
+    for name in category_names() {
+        d.flag("s-$name", "hidden", !filled.contains(name))
+    }
+    d.flag("none", "hidden", n > 0)
+    if n == 0 {
+        let about = if d.words.trim() == "" { "This category is empty." } else { "No results for “${d.words.trim()}”. Try another word." }
+        d.tell(["text", "why", about])
+    }
+    d.tell(["text", "count", count_text(n)])
+    d.tell(["top", "list"])
+}
+
+priv fn Desk.show_icon(mut d: Desk) {
+    let icon = d.icon()
+    d.tell(["html", "pic", icon.inline("${icon.motion(d.choice.motion)}width=\"112\" height=\"112\" aria-hidden=\"true\"")])
+    d.tell(["text", "name", icon.name.clone()])
+    d.tell(["text", "tags", icon.about()])
+    let still = icon.move_name == ""
+    let motion = if still { "none" } else { d.choice.motion.clone() }
+    for m in ["none", "hover", "always"] {
+        d.press("m-$m", m == motion)
+        d.flag("m-$m", "disabled", still && m != "none")
+    }
+    d.show_code()
+}
+
+priv fn Desk.show_code(mut d: Desk) {
+    let code = d.icon().react(d.choice)
+    d.tell(["text", "code", code])
+}
+
+priv fn Desk.show_colour(mut d: Desk) {
+    let solid = d.choice.solid.clone()
+    let ready = false
+    for c in COLOURS {
+        d.press("c-${colour_id(c)}", c == solid)
+        ready = ready || c == solid
+    }
+    d.tell(["attr", "ownl", "class", if ready { "" } else { "on" }])
+    d.tell(["style", "ownl", "--c", d.choice.own.clone()])
+    d.tell(["style", "icons", "--bloodicons-solid", if solid == "" { "currentColor" } else { solid }])
+    d.show_code()
+}
+
+pub fn colour_id(colour: str) -> str { if colour == "" { "text" } else { colour.replace("#", "") } }
+
+/// On a small screen the panel lies over the page: what is behind it cannot be reached until it closes.
+priv fn Desk.set_open(mut d: Desk, open: bool) {
+    if d.open == open {
+        return
+    }
+    d.open = open
+    d.tell(["attr", "icons", "class", if open { "a open" } else { "a" }])
+    for id in ["top", "cats", "mid"] {
+        d.flag(id, "inert", open)
+    }
+    if open {
+        d.tell(["focus", "close"])
+    } else if d.small {
+        d.tell(["focus", "i-${d.choice.pick}"])
+    }
+}
+
+priv fn Desk.copy_done(mut d: Desk, kind: str, good: bool) {
+    for k in ["react", "svg"] {
+        d.flag("copy-$k", "disabled", false)
+    }
+    d.flag("fail", "hidden", good)
+    if good {
+        d.copies = d.copies + 1
+        for k in ["react", "svg"] {
+            d.tell(["class", "copy-$k", "ok", if k == kind { "1" } else { "" }])
+        }
+        d.tell(["wait", "rest-$kind", "${d.copies}", "1500"])
+    }
+}
+
+/// An event of the page.
+pub fn Desk.event(mut d: Desk, name: str, value: str) {
+    match name {
+        "search" => {
+            d.words = value.clone()
+            d.filter()
+        }
+        "clear" => {
+            d.words = ""
+            d.tell(["value", "q", ""])
+            d.filter()
+            d.tell(["focus", "q"])
+        }
+        "category" => {
+            d.press("k-${d.category}", false)
+            d.category = value.clone()
+            d.press("k-$value", true)
+            d.filter()
+        }
+        "pick" => {
+            d.press("i-${d.choice.pick}", false)
+            d.choice.pick = value.clone()
+            d.press("i-$value", true)
+            d.show_icon()
+            d.flag("fail", "hidden", true)
+            if d.small {
+                d.set_open(true)
+            }
+        }
+        "motion" => {
+            d.choice.motion = value.clone()
+            d.show_icon()
+        }
+        "solid" => {
+            d.choice.solid = value.clone()
+            d.show_colour()
+        }
+        "own" => {
+            d.choice.own = value.clone()
+            d.choice.solid = value.clone()
+            d.show_colour()
+        }
+        "size" => {
+            let size: Option<u64> = try std.num.parse_u64(value)
+            d.choice.size = size ?? 24
+            d.tell(["style", "icons", "--s", "${d.choice.size}px"])
+            d.tell(["text", "px", "${d.choice.size} px"])
+            d.show_code()
+        }
+        "dark" => d.dark = value == "true"
+        "look" => {
+            d.dark = !d.dark
+            d.tell(["attr", "root", "data-look", if d.dark { "dark" } else { "light" }])
+        }
+        "small" => {
+            d.small = value == "true"
+            if !d.small {
+                d.set_open(false)
+            }
+        }
+        "close" => d.set_open(false)
+        "copy" => {
+            let icon = d.icon()
+            for k in ["react", "svg"] {
+                d.flag("copy-$k", "disabled", true)
+            }
+            d.tell(["copy", value.clone(), if value == "svg" { icon.chosen(d.choice) } else { icon.react(d.choice) }])
+        }
+        "copied" => d.copy_done(value, true)
+        "failed" => d.copy_done(value, false)
+        "rest-react" => d.rest("react", value)
+        "rest-svg" => d.rest("svg", value)
+        _ => {}
+    }
+}
+
+priv fn Desk.rest(mut d: Desk, kind: str, copy: str) {
+    if copy == "${d.copies}" {
+        d.tell(["class", "copy-$kind", "ok", ""])
+    }
+}
+
+/// What to change since the last call.
+pub fn Desk.take(mut d: Desk) -> str {
+    let out = std.mem.take(mut d.out)
+    std.text.join(out, "\u{1e}")
+}
+
+@export("bi_new")
+pub fn bi_new() -> u64 { std.hot.box_new<Desk>(Desk.new()) }
+
+/// Says how long the answer is. `bi_answer` copies it out.
+@export("bi_event")
+pub fn bi_event(desk: u64, name: [u8], value: [u8]) -> u32 {
+    let n = std.text.from_utf8_lossy(name)
+    let v = std.text.from_utf8_lossy(value)
+    std.hot.try_with_box_mut<Desk, u32>(desk) { mut d =>
+        d.event(n, v)
+        d.answer = d.take()
+        d.answer.len().to_u32()
+    } ?? 0
+}
+
+@export("bi_answer")
+pub fn bi_answer(desk: u64, mut out: [u8]) {
+    let answer = std.hot.try_with_box_mut<Desk, str>(desk) { mut d => std.mem.take(mut d.answer) } ?? ""
+    if answer.len() <= out.len() { let _ = std.slice.copy_from(mut out, answer) }
+}
+
+priv fn after(mut d: Desk, name: str, value: str) -> Vec<str> {
+    d.event(name, value)
+    [r.replace("\u{1f}", "|") for r in d.take().split("\u{1e}")]
+}
+
+test "search" {
+    let d = Desk.new()
+    let r = after(mut d, "search", "Delete")
+    assert r.contains("on|i-bell|hidden")
+    assert !r.contains("on|i-trash-2|hidden")
+    assert r.contains("on|none|hidden")
+    // Only what changed comes back.
+    assert !after(mut d, "search", "delete ").contains("on|i-bell|hidden")
+    let none = after(mut d, "search", "spaceship")
+    assert none.contains("off|none|hidden")
+    assert none.contains("text|why|No results for “spaceship”. Try another word.")
+    assert none.contains("text|count|0 icons")
+    let all = after(mut d, "clear", "")
+    assert all.contains("off|i-bell|hidden") && all.contains("value|q|") && all.contains("focus|q")
+}
+
+test "categories" {
+    let d = Desk.new()
+    let r = after(mut d, "category", "files")
+    assert r.contains("attr|k-all|aria-pressed|false") && r.contains("attr|k-files|aria-pressed|true")
+    assert r.contains("on|s-media|hidden") && r.contains("off|s-files|hidden")
+}
+
+test "the code follows the choice" {
+    let d = Desk.new()
+    assert after(mut d, "pick", "trash-2").contains("text|code|<Trash2 solid=\"#d4102c\" motion=\"always\" />")
+    assert after(mut d, "solid", "").contains("text|code|<Trash2 motion=\"always\" />")
+    assert after(mut d, "size", "32").contains("text|code|<Trash2 size={32} motion=\"always\" />")
+    // Loaders turn by themselves.
+    assert after(mut d, "pick", "loader").contains("text|code|<Loader size={32} />")
+    let still = after(mut d, "pick", "mountain")
+    assert still.contains("text|code|<Mountain size={32} />") && still.contains("on|m-always|disabled")
+    assert after(mut d, "own", "#123456").contains("attr|ownl|class|on")
+}
+
+test "copying" {
+    let d = Desk.new()
+    let r = after(mut d, "copy", "react")
+    assert r.contains("on|copy-react|disabled") && r.contains("on|copy-svg|disabled")
+    assert r.contains("copy|react|<Bell solid=\"#d4102c\" motion=\"always\" />")
+    let done = after(mut d, "copied", "react")
+    assert done.contains("off|copy-svg|disabled") && done.contains("class|copy-react|ok|1") && done.contains("wait|rest-react|1|1500")
+    let again = after(mut d, "copied", "react")
+    assert again.contains("wait|rest-react|2|1500")
+    assert !after(mut d, "rest-react", "1").contains("class|copy-react|ok|")
+    assert after(mut d, "rest-react", "2").contains("class|copy-react|ok|")
+    let failed = after(mut d, "failed", "svg")
+    assert failed.contains("off|fail|hidden") && failed.contains("off|copy-svg|disabled")
+}
+
+test "the panel on a small screen" {
+    let d = Desk.new()
+    assert !after(mut d, "pick", "bot").contains("focus|close")
+    let _ = after(mut d, "small", "true")
+    let open = after(mut d, "pick", "mail")
+    assert open.contains("attr|icons|class|a open") && open.contains("on|mid|inert") && open.contains("focus|close")
+    let closed = after(mut d, "close", "")
+    assert closed.contains("off|mid|inert") && closed.contains("focus|i-mail")
+    assert after(mut d, "close", "") == [""]
+}

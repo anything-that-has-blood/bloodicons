@@ -55,7 +55,7 @@ pub const MOTION_CSS: str = r#"/* Written by bloodicons. */
 @keyframes bi-spin { to { transform: rotate(360deg) } }
 @keyframes bi-ring { 0%, 100% { transform: none } 15% { transform: rotate(12deg) } 35% { transform: rotate(-10deg) } 55% { transform: rotate(7deg) } 75% { transform: rotate(-4deg) } }
 @keyframes bi-draw { 0% { stroke-dashoffset: 100; opacity: 0 } 1% { opacity: 1 } 60%, 100% { stroke-dashoffset: 0 } }
-@keyframes bi-nudge { 0%, 100% { transform: none } 35% { transform: translate(calc(var(--bi-x, 0) * -2px), calc(var(--bi-y, 0) * -2px)) } 70% { transform: translate(calc(var(--bi-x, 0) * 1px), calc(var(--bi-y, 0) * 1px)) } }
+@keyframes bi-nudge { 0%, 100% { transform: none } 45% { transform: translate(calc(var(--bi-x, 0) * 1.5px), calc(var(--bi-y, 0) * 1.5px)) } }
 @keyframes bi-lift { 0%, 100% { transform: none } 40%, 60% { transform: translateY(-1px) rotate(-14deg) } }
 @keyframes bi-blink { 0%, 100% { opacity: 1 } 45% { opacity: .15 } }
 @keyframes bi-type { 0%, 60%, 100% { transform: none } 30% { transform: translateY(-1.5px) } }

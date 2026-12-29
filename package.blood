@@ -1,8 +1,9 @@
 /// Bloodicons: a line icon pack for the web. One thin line, one solid part.
 Package {
     name: "bloodicons"
-    version: "0.1.0"
+    version: "0.1.1"
     caps: [.Env, .Fs, .Stdio]
     entry: "bloodicons.main"
+    ffi: Ffi { symbols: ["bi_*"] }
     src: "src"
 }

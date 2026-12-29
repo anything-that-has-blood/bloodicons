@@ -21,6 +21,12 @@ jobs:
       - uses: actions/checkout@v5
       - name: Install Blood
         run: sh scripts/install_blood.sh
+      # The clang of this Ubuntu is too old for what Blood writes for WebAssembly.
+      - name: Install clang 19
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends clang-19 lld-19
+          echo "/usr/lib/llvm-19/bin" >> "$GITHUB_PATH"
       - name: Check, test and lint
         run: |
           blood check .

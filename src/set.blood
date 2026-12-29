@@ -1,0 +1,21 @@
+/// All icons, by category.
+namespace bloodicons
+
+pub struct Group { pub name: str, pub icons: Vec<Icon> }
+
+pub fn groups() -> Vec<Group> {
+    [
+        Group { name: "arrows", icons: arrows_icons() },
+        Group { name: "communication", icons: communication_icons() },
+        Group { name: "devices", icons: devices_icons() },
+        Group { name: "everyday", icons: everyday_icons() },
+        Group { name: "files", icons: files_icons() },
+        Group { name: "interface", icons: interface_icons() },
+        Group { name: "media", icons: media_icons() },
+        Group { name: "nature", icons: nature_icons() },
+        Group { name: "people", icons: people_icons() },
+        Group { name: "security", icons: security_icons() },
+        Group { name: "shopping", icons: shopping_icons() },
+        Group { name: "text", icons: text_icons() },
+    ]
+}

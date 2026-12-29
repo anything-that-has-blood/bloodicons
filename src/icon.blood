@@ -141,3 +141,18 @@ pub fn Icon.svg(icon: Icon) -> str {
     let inside = std.text.join(icon.elements(), "\n  ")
     "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"$LINE\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  $inside\n</svg>\n"
 }
+
+/// On one line, for HTML. `more` are attributes, such as `width="24" height="24"`.
+pub fn Icon.inline(icon: Icon, more: str) -> str {
+    let inside = std.text.join(icon.elements(), "")
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" $more viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"$LINE\" stroke-linecap=\"round\" stroke-linejoin=\"round\">$inside</svg>"
+}
+
+/// The attributes that make an icon move, or none.
+pub fn Icon.motion(icon: Icon, when: str) -> str {
+    if icon.move_name == "" || when == "none" {
+        ""
+    } else {
+        "class=\"bloodicons\" data-move=\"${icon.move_name}\" data-motion=\"$when\" "
+    }
+}

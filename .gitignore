@@ -3,5 +3,3 @@ dist/
 out/
 node_modules/
 .DS_Store
-site/icons.js
-site/motion.css
