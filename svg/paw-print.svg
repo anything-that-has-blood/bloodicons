@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 12c2.5 0 5 2.8 5 5.4 0 1.8-1.2 3.1-2.8 3.1-1 0-1.5-.4-2.2-.4s-1.2.4-2.2.4C8.2 20.5 7 19.2 7 17.4 7 14.8 9.5 12 12 12Z"/>
+  <circle class="solid" fill="var(--bloodicons-solid, currentColor)" stroke="none" cx="5" cy="11.25" r="1.75"/>
+  <circle class="solid" fill="var(--bloodicons-solid, currentColor)" stroke="none" cx="9.25" cy="6.5" r="1.75"/>
+  <circle class="solid" fill="var(--bloodicons-solid, currentColor)" stroke="none" cx="14.75" cy="6.5" r="1.75"/>
+  <circle class="solid" fill="var(--bloodicons-solid, currentColor)" stroke="none" cx="19" cy="11.25" r="1.75"/>
+</svg>

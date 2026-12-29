@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 4l-5.5 5.5M4 20l5.5-5.5"/>
+  <path class="solid" stroke="var(--bloodicons-solid, currentColor)" stroke-width="2.25" d="M13.75 5v5.25H19M10.25 19v-5.25H5"/>
+</svg>

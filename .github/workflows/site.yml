@@ -1,0 +1,51 @@
+name: site
+
+# Checks the icons, builds everything from the Blood source, and deploys the page from main.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Blood
+        run: sh scripts/install_blood.sh
+      - name: Check, test and lint
+        run: |
+          blood check .
+          blood test
+          blood lint
+      - name: Build
+        run: sh scripts/build.sh
+      - name: The SVG files in the repository are up to date
+        run: git add -N svg && git diff --exit-code --stat svg
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: out/pages
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

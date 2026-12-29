@@ -1,0 +1,63 @@
+/// The movements. A page plays them with `data-motion` on the icon: hover, always or once.
+namespace bloodicons
+
+/// Loaders and arrows in a circle turn as a whole, a bell swings, and in all others only the solid part moves.
+/// motion.css. `--bi-time` is the length of one run.
+pub const MOTION_CSS: str = r#"/* Written by bloodicons. */
+.bloodicons[data-move] { --bi-time: .5s; --bi-ease: cubic-bezier(.3, .7, .3, 1); --bi-count: 1; --bi-name: none; transform-box: view-box; transform-origin: 50% 50%; overflow: visible }
+.bloodicons[data-move] .solid { transform-box: fill-box; transform-origin: 50% 50% }
+
+/* When it plays */
+.bloodicons[data-motion=always] { --bi-count: infinite }
+
+/* The whole icon moves */
+.bloodicons[data-move=spin] { --bi-time: .9s; --bi-ease: linear }
+.bloodicons[data-move=turn] { --bi-time: .7s }
+.bloodicons[data-move=turn][data-motion=always] { --bi-time: 1.4s; --bi-ease: linear }
+.bloodicons[data-move=ring] { --bi-time: .7s; --bi-ease: ease-in-out; transform-origin: 50% 12% }
+
+/* The solid part moves */
+.bloodicons[data-move=lift] { --bi-time: .6s; --bi-ease: ease-in-out }
+.bloodicons[data-move=lift] .solid { transform-origin: 0 100% }
+.bloodicons[data-move=draw] { --bi-time: .45s; --bi-ease: ease-out }
+.bloodicons[data-move=blink] { --bi-time: .7s; --bi-ease: ease-in-out }
+.bloodicons[data-move=type] { --bi-time: .8s; --bi-ease: ease-in-out }
+.bloodicons[data-motion=always]:is([data-move=up], [data-move=down], [data-move=left], [data-move=right], [data-move=out], [data-move=lift], [data-move=draw], [data-move=blink], [data-move=type], [data-move=pop], [data-move=ring]) { --bi-time: 1.4s }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bloodicons:is([data-move=spin], [data-move=turn], [data-move=ring]):is([data-motion=always], [data-motion=once], [data-motion=hover]:hover),
+  :is(a, button, summary, label, [role=button], [role=menuitem], [role=tab], .bloodicons-hover):hover .bloodicons[data-motion=hover]:is([data-move=spin], [data-move=turn], [data-move=ring]) { animation: var(--bi-name) var(--bi-time) var(--bi-ease) var(--bi-count) }
+  .bloodicons:not([data-move=spin], [data-move=turn], [data-move=ring]):is([data-motion=always], [data-motion=once], [data-motion=hover]:hover) .solid,
+  :is(a, button, summary, label, [role=button], [role=menuitem], [role=tab], .bloodicons-hover):hover .bloodicons[data-motion=hover]:not([data-move=spin], [data-move=turn], [data-move=ring]) .solid { animation: var(--bi-name) var(--bi-time) var(--bi-ease) var(--bi-count) both }
+}
+
+/* Something that loads has to look alive, so it still turns, slowly and in steps. */
+@media (prefers-reduced-motion: reduce) {
+  .bloodicons[data-move=spin]:is([data-motion=always], [data-motion=once]) { animation: bi-spin 4s steps(8) infinite }
+}
+
+.bloodicons[data-move=spin], .bloodicons[data-move=turn] { --bi-name: bi-spin }
+.bloodicons[data-move=ring] { --bi-name: bi-ring }
+.bloodicons[data-move=draw] { --bi-name: bi-draw }
+.bloodicons[data-move=draw]:is([data-motion=always], [data-motion=once], [data-motion=hover]) .solid { stroke-dasharray: 100 200 }
+.bloodicons[data-move=up] { --bi-name: bi-nudge; --bi-y: -1 }
+.bloodicons[data-move=down] { --bi-name: bi-nudge; --bi-y: 1 }
+.bloodicons[data-move=left] { --bi-name: bi-nudge; --bi-x: -1 }
+.bloodicons[data-move=right] { --bi-name: bi-nudge; --bi-x: 1 }
+.bloodicons[data-move=out] { --bi-name: bi-nudge; --bi-x: .75; --bi-y: -.75 }
+.bloodicons[data-move=lift] { --bi-name: bi-lift }
+.bloodicons[data-move=blink] { --bi-name: bi-blink }
+.bloodicons[data-move=type] { --bi-name: bi-type }
+.bloodicons[data-move=type] .solid:nth-last-child(2) { animation-delay: -.12s }
+.bloodicons[data-move=type] .solid:nth-last-child(3) { animation-delay: -.24s }
+.bloodicons[data-move=pop] { --bi-name: bi-pop }
+
+@keyframes bi-spin { to { transform: rotate(360deg) } }
+@keyframes bi-ring { 0%, 100% { transform: none } 15% { transform: rotate(12deg) } 35% { transform: rotate(-10deg) } 55% { transform: rotate(7deg) } 75% { transform: rotate(-4deg) } }
+@keyframes bi-draw { 0% { stroke-dashoffset: 100; opacity: 0 } 1% { opacity: 1 } 60%, 100% { stroke-dashoffset: 0 } }
+@keyframes bi-nudge { 0%, 100% { transform: none } 35% { transform: translate(calc(var(--bi-x, 0) * -2px), calc(var(--bi-y, 0) * -2px)) } 70% { transform: translate(calc(var(--bi-x, 0) * 1px), calc(var(--bi-y, 0) * 1px)) } }
+@keyframes bi-lift { 0%, 100% { transform: none } 40%, 60% { transform: translateY(-1px) rotate(-14deg) } }
+@keyframes bi-blink { 0%, 100% { opacity: 1 } 45% { opacity: .15 } }
+@keyframes bi-type { 0%, 60%, 100% { transform: none } 30% { transform: translateY(-1.5px) } }
+@keyframes bi-pop { 0%, 100% { transform: none } 30% { transform: scale(.7) } 65% { transform: scale(1.2) } }
+"#

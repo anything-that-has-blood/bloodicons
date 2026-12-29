@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M18.36 9.31L21.03 9.79L21.03 14.21L18.36 14.69L17.5 16.16L18.43 18.72L14.6 20.93L12.85 18.85L11.15 18.85L9.4 20.93L5.57 18.72L6.5 16.16L5.64 14.69L2.97 14.21L2.97 9.79L5.64 9.31L6.5 7.84L5.57 5.28L9.4 3.07L11.15 5.15L12.85 5.15L14.6 3.07L18.43 5.28L17.5 7.84Z"/>
+  <circle class="solid" fill="var(--bloodicons-solid, currentColor)" stroke="none" cx="12" cy="12" r="1.9"/>
+</svg>

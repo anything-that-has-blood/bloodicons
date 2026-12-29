@@ -1,0 +1,603 @@
+/// Icons about interface.
+namespace bloodicons
+
+pub fn interface_icons() -> Vec<Icon> {
+    [
+        icon("alarm-clock", "wake, morning")
+            .line(circle(12.0, 13.0, 7.5))
+            .line(path("M6.3 18.9 4.5 20.75M17.7 18.9l1.8 1.85M3 6.5l3-2.75M21 6.5l-3-2.75"))
+            .heavy(path("M12 9v4l2.5 1.75"))
+            .moves("ring"),
+        icon("app-window", "browser, program")
+            .line(rect(3.0, 4.0, 18.0, 16.0, 3.5))
+            .line(path("M3 9.5h18"))
+            .solid(circle(6.75, 6.8, 0.95))
+            .solid(circle(9.75, 6.8, 0.95)),
+        icon("badge", "seal, label")
+            .line(burst(12.0, 12.0, 9.75, 8.0, 8, 2.0)),
+        icon("badge-alert", "warning, attention")
+            .line(burst(12.0, 12.0, 9.75, 8.0, 8, 2.0))
+            .solid(circle(12.0, 15.75, 1.35))
+            .heavy(path("M12 7.75v4.5"))
+            .moves("pop"),
+        icon("badge-check", "verified, official")
+            .line(burst(12.0, 12.0, 9.75, 8.0, 8, 2.0))
+            .heavy(path("M8.75 12.25l2.25 2.25 4.25-4.5"))
+            .moves("draw"),
+        icon("badge-info", "details, about")
+            .line(burst(12.0, 12.0, 9.75, 8.0, 8, 2.0))
+            .solid(circle(12.0, 8.25, 1.35))
+            .heavy(path("M12 12v4.25"))
+            .moves("pop"),
+        icon("ban", "forbidden, block, no")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M5.75 5.75l12.5 12.5"))
+            .moves("draw"),
+        icon("bell", "notification, alert")
+            .line(path(BELL))
+            .solid(path(CLAPPER))
+            .moves("ring"),
+        icon("bell-off", "mute, silent")
+            .line(path("M9.4 3.1A6 6 0 0 1 18 8.5c0 2 .35 3.3.85 4.3M6.2 7c-.13.5-.2 1-.2 1.5 0 3.2-.9 4.6-1.9 5.7-.7.8-.2 1.8.8 1.8H15"))
+            .heavy(path("M4 4l16 16"))
+            .moves("draw"),
+        icon("bell-ring", "alarm, notification")
+            .line(path(BELL))
+            .solid(path(CLAPPER))
+            .heavy(path("M2.75 7a9 9 0 0 1 1.75-3.75M21.25 7a9 9 0 0 0-1.75-3.75"))
+            .moves("ring"),
+        icon("blend", "mix, opacity")
+            .line(circle(9.0, 9.0, 6.0))
+            .line(circle(15.0, 15.0, 6.0))
+            .solid(path("M14.7 9.25A5.8 5.8 0 0 0 9.25 14.7 5.8 5.8 0 0 0 14.7 9.25Z")),
+        icon("bookmark", "save, read later")
+            .line(path("M6 7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v12.2c0 .9-1 1.4-1.7.9L12 17l-4.3 3.1c-.7.5-1.7 0-1.7-.9Z")),
+        icon("bookmark-plus", "save, add")
+            .line(path("M5.5 6A3 3 0 0 1 8.5 3h7a3 3 0 0 1 3 3v13.5c0 1-1.1 1.5-1.9.9L12 17l-4.6 3.4c-.8.6-1.9.1-1.9-.9Z"))
+            .heavy(path("M12 7v5.5M9.25 9.75h5.5"))
+            .moves("pop"),
+        icon("calendar", "date, event, schedule")
+            .line(rect(3.0, 4.5, 18.0, 16.5, 3.5))
+            .line(path("M8 2.5V6M16 2.5V6M3 9.75h18"))
+            .solid(rect(13.5, 13.5, 3.5, 3.5, 1.0))
+            .moves("pop"),
+        icon("calendar-check", "booked, event")
+            .line(rect(3.0, 4.5, 18.0, 16.5, 3.5))
+            .line(path("M8 2.5V6M16 2.5V6M3 9.75h18"))
+            .heavy(path("M9 15.25l2.1 2.1 3.9-4.1"))
+            .moves("draw"),
+        icon("calendar-clock", "schedule, appointment")
+            .line(path("M20.5 11V8A3.5 3.5 0 0 0 17 4.5H6.5A3.5 3.5 0 0 0 3 8v9.5A3.5 3.5 0 0 0 6.5 21H10M8 2.5V6M15.5 2.5V6M3 9.75h17.5"))
+            .line(circle(17.0, 17.0, 4.5))
+            .heavy(path("M17 15v2.25l1.5 1")),
+        icon("calendar-days", "date, month")
+            .line(rect(3.0, 4.5, 18.0, 16.5, 3.5))
+            .line(path("M8 2.5V6M16 2.5V6M3 9.75h18"))
+            .solid(circle(8.0, 13.5, 1.15))
+            .solid(circle(12.0, 13.5, 1.15))
+            .solid(circle(16.0, 13.5, 1.15))
+            .solid(circle(8.0, 17.0, 1.15))
+            .solid(circle(12.0, 17.0, 1.15))
+            .moves("pop"),
+        icon("calendar-plus", "add event")
+            .line(rect(3.0, 4.5, 18.0, 16.5, 3.5))
+            .line(path("M8 2.5V6M16 2.5V6M3 9.75h18"))
+            .heavy(path("M12 12.6v5.4M9.3 15.3h5.4"))
+            .moves("pop"),
+        icon("calendar-x", "cancel event")
+            .line(rect(3.0, 4.5, 18.0, 16.5, 3.5))
+            .line(path("M8 2.5V6M16 2.5V6M3 9.75h18"))
+            .heavy(path("M10 13.3l4 4M14 13.3l-4 4"))
+            .moves("draw"),
+        icon("check", "done, tick, yes")
+            .line(path("M4.5 12.5l5 5L19.5 7")),
+        icon("check-check", "read, delivered, all done")
+            .line(path("M2.5 12.5l4 4 9-9.5"))
+            .heavy(path("M12 16.5l9.5-9.5"))
+            .moves("draw"),
+        icon("circle", "shape, radio")
+            .line(circle(12.0, 12.0, 9.0)),
+        icon("circle-alert", "warning, error")
+            .line(circle(12.0, 12.0, 9.0))
+            .solid(circle(12.0, 16.0, 1.35))
+            .heavy(path("M12 7.5v5"))
+            .moves("pop"),
+        icon("circle-check", "done, success")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M8 12.3 10.8 15 16 9.5"))
+            .moves("draw"),
+        icon("circle-dashed", "draft, pending")
+            .line(path("M9.7 3.3a9 9 0 0 1 4.6 0M17.4 4.8a9 9 0 0 1 2.9 3.7M21 13.2a9 9 0 0 1-1.7 4.1M15.8 20.2a9 9 0 0 1-4.5.8M7.4 19.7a9 9 0 0 1-3.3-3.5M3 11.5a9 9 0 0 1 1.5-4.4")),
+        icon("circle-dot", "radio, selected, record")
+            .line(circle(12.0, 12.0, 9.0))
+            .solid(circle(12.0, 12.0, 2.4))
+            .moves("pop"),
+        icon("circle-ellipsis", "more, options")
+            .line(circle(12.0, 12.0, 9.0))
+            .solid(circle(8.0, 12.0, 1.2))
+            .solid(circle(12.0, 12.0, 1.2))
+            .solid(circle(16.0, 12.0, 1.2))
+            .moves("type"),
+        icon("circle-minus", "remove, less")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M8.25 12h7.5"))
+            .moves("pop"),
+        icon("circle-plus", "add, new")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M12 8.25v7.5M8.25 12h7.5"))
+            .moves("pop"),
+        icon("circle-question-mark", "help, support, faq")
+            .line(circle(12.0, 12.0, 9.0))
+            .solid(circle(12.0, 17.0, 1.3))
+            .heavy(path("M9.5 9.4a2.55 2.55 0 1 1 3.9 2.2c-.9.6-1.4 1-1.4 1.9"))
+            .moves("pop"),
+        icon("circle-x", "error, failed, close")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M9.25 9.25l5.5 5.5M14.75 9.25l-5.5 5.5"))
+            .moves("draw"),
+        icon("clock", "time, hours")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M12 7v5l3.2 2")),
+        icon("columns-2", "split, layout")
+            .line(rect(3.0, 4.0, 18.0, 16.0, 3.5))
+            .line(path("M12 4v16")),
+        icon("columns-3", "split, layout, board")
+            .line(rect(3.0, 4.0, 18.0, 16.0, 3.5))
+            .line(path("M9 4v16M15 4v16")),
+        icon("contrast", "theme, light, dark")
+            .line(circle(12.0, 12.0, 9.0))
+            .solid(path("M12 7.25a4.75 4.75 0 0 1 0 9.5Z")),
+        icon("copy", "duplicate, clipboard")
+            .line(rect(8.5, 8.5, 12.0, 12.0, 3.0))
+            .line(path("M5.5 15.5a2 2 0 0 1-2-2v-7a3 3 0 0 1 3-3h7a2 2 0 0 1 2 2")),
+        icon("crop", "cut, resize")
+            .line(path("M6.5 2.5v12a3 3 0 0 0 3 3h12M2.5 6.5h12a3 3 0 0 1 3 3v12")),
+        icon("crosshair", "aim, target")
+            .line(circle(12.0, 12.0, 9.0))
+            .line(path("M12 3v4M12 17v4M3 12h4M17 12h4")),
+        icon("diamond", "shape")
+            .line(rounded([at(12.0, 2.0), at(22.0, 12.0), at(12.0, 22.0), at(2.0, 12.0)], 2.5)),
+        icon("ellipsis", "more, options")
+            .solid(circle(5.0, 12.0, 1.6))
+            .solid(circle(12.0, 12.0, 1.6))
+            .solid(circle(19.0, 12.0, 1.6))
+            .moves("type"),
+        icon("ellipsis-vertical", "more, options")
+            .solid(circle(12.0, 5.0, 1.6))
+            .solid(circle(12.0, 12.0, 1.6))
+            .solid(circle(12.0, 19.0, 1.6)),
+        icon("eraser", "delete, rubber")
+            .line(path("M8.5 20 3.9 15.4a2.5 2.5 0 0 1 0-3.5l7.5-7.5a2.5 2.5 0 0 1 3.5 0l4.7 4.7a2.5 2.5 0 0 1 0 3.5L12 20ZM7.75 8.25l8 8"))
+            .heavy(path("M16 20h4.5")),
+        icon("expand", "fullscreen, larger")
+            .line(path("M9.5 9.5 5 5M14.5 9.5 19 5M9.5 14.5 5 19M14.5 14.5l4.5 4.5"))
+            .heavy(path("M4.25 8.5V4.25H8.5M15.5 4.25h4.25V8.5M4.25 15.5v4.25H8.5M15.5 19.75h4.25V15.5")),
+        icon("eye", "show, visible, view")
+            .line(path("M2.5 12C4.3 8 7.8 5.5 12 5.5s7.7 2.5 9.5 6.5c-1.8 4-5.3 6.5-9.5 6.5S4.3 16 2.5 12Z"))
+            .solid(circle(12.0, 12.0, 2.4))
+            .moves("blink"),
+        icon("eye-closed", "hidden, asleep")
+            .line(path("M3 9.5c1.8 3.5 5 5.5 9 5.5s7.2-2 9-5.5M12 15v3.5M6 13.2 4 16M18 13.2l2 2.8")),
+        icon("eye-off", "hide, hidden")
+            .line(path("M9.9 5.7c.7-.15 1.4-.2 2.1-.2 4.2 0 7.7 2.5 9.5 6.5-.6 1.3-1.4 2.5-2.3 3.5M6.3 7.2C4.7 8.4 3.4 10 2.5 12c1.8 4 5.3 6.5 9.5 6.5 1.9 0 3.7-.5 5.2-1.4"))
+            .heavy(path("M4 4l16 16"))
+            .moves("draw"),
+        icon("flag", "report, mark, goal")
+            .line(path("M5.5 5c2-1.3 4.3-1.3 6.5 0s4.5 1.3 6.5 0v9c-2 1.3-4.3 1.3-6.5 0s-4.5-1.3-6.5 0"))
+            .heavy(path("M5.5 4.25v16.5")),
+        icon("frame", "artboard, crop")
+            .line(path("M7 3v18M17 3v18M3 7h18M3 17h18")),
+        icon("funnel", "filter, sort")
+            .line(path("M5 4.5h14c1.3 0 2 1.5 1.1 2.5l-5.6 6.2v4.6a1.5 1.5 0 0 1-.8 1.3l-2 1c-1 .5-2.2-.2-2.2-1.3v-5.6L3.9 7C3 6 3.7 4.5 5 4.5Z"))
+            .heavy(path("M9 8.25h6")),
+        icon("grid-3x3", "table, cells")
+            .line(rect(3.5, 3.5, 17.0, 17.0, 4.0))
+            .line(path("M3.5 9.25h17M3.5 14.75h17M9.25 3.5v17M14.75 3.5v17")),
+        icon("grip", "drag, handle, apps")
+            .solid(circle(6.0, 6.0, 1.4))
+            .solid(circle(12.0, 6.0, 1.4))
+            .solid(circle(18.0, 6.0, 1.4))
+            .solid(circle(6.0, 12.0, 1.4))
+            .solid(circle(12.0, 12.0, 1.4))
+            .solid(circle(18.0, 12.0, 1.4))
+            .solid(circle(6.0, 18.0, 1.4))
+            .solid(circle(12.0, 18.0, 1.4))
+            .solid(circle(18.0, 18.0, 1.4)),
+        icon("grip-horizontal", "drag, handle, reorder")
+            .solid(circle(6.0, 9.0, 1.4))
+            .solid(circle(12.0, 9.0, 1.4))
+            .solid(circle(18.0, 9.0, 1.4))
+            .solid(circle(6.0, 15.0, 1.4))
+            .solid(circle(12.0, 15.0, 1.4))
+            .solid(circle(18.0, 15.0, 1.4)),
+        icon("grip-vertical", "drag, handle, reorder")
+            .solid(circle(9.0, 6.0, 1.4))
+            .solid(circle(15.0, 6.0, 1.4))
+            .solid(circle(9.0, 12.0, 1.4))
+            .solid(circle(15.0, 12.0, 1.4))
+            .solid(circle(9.0, 18.0, 1.4))
+            .solid(circle(15.0, 18.0, 1.4)),
+        icon("group", "select, together")
+            .line(path("M3 7V5.5A2.5 2.5 0 0 1 5.5 3H7M17 3h1.5A2.5 2.5 0 0 1 21 5.5V7M21 17v1.5a2.5 2.5 0 0 1-2.5 2.5H17M7 21H5.5A2.5 2.5 0 0 1 3 18.5V17"))
+            .line(rect(7.0, 7.0, 6.0, 5.0, 1.5))
+            .solid(rect(11.0, 13.0, 6.5, 4.5, 1.5)),
+        icon("hammer", "tool, build, repair")
+            .line(path("M13 9 4.2 17.8a1.9 1.9 0 0 0 0 2.7 1.9 1.9 0 0 0 2.7 0L15.5 11.5M9.5 5.5C12 3 15.5 2.75 17.5 4.75L20 7.25V9l1.25 1.25-3.5 3.5L16.5 12.5h-1.25L12 9.25V7.75Z")),
+        icon("hand", "stop, wait, grab")
+            .line(path("M8 12V6a1.5 1.5 0 0 1 3 0v5M11 10.5v-6a1.5 1.5 0 0 1 3 0v6M14 11V6a1.5 1.5 0 0 1 3 0v8.5a6.5 6.5 0 0 1-6.5 6.5c-2.5 0-4-1-5.2-2.9l-2.1-3.4a1.5 1.5 0 0 1 2.5-1.6L8 15.5V12")),
+        icon("heart", "like, love, favourite")
+            .line(path(HEART)),
+        icon("heart-off", "unlike, remove favourite")
+            .line(path(HEART))
+            .heavy(path("M4 4l16 16"))
+            .moves("draw"),
+        icon("hexagon", "shape")
+            .line(path("M10.5 3.4a3 3 0 0 1 3 0L19 6.6a3 3 0 0 1 1.5 2.6v5.6a3 3 0 0 1-1.5 2.6l-5.5 3.2a3 3 0 0 1-3 0L5 17.4a3 3 0 0 1-1.5-2.6V9.2A3 3 0 0 1 5 6.6Z")),
+        icon("history", "recent, past, log")
+            .line(path("M4.6 9A8 8 0 1 1 4 12M4.25 4.25V9H9"))
+            .heavy(path("M12 8v4.25l2.75 1.75"))
+            .moves("turn"),
+        icon("hourglass", "wait, loading")
+            .line(path("M6 3h12M6 21h12M7.5 3v3.6a3 3 0 0 0 1 2.2L12 12l3.5-3.2a3 3 0 0 0 1-2.2V3M7.5 21v-3.6a3 3 0 0 1 1-2.2L12 12l3.5 3.2a3 3 0 0 1 1 2.2V21"))
+            .solid(path("M9.4 19.25c0-1.8 1.4-2.6 2.6-3.75 1.2 1.15 2.6 1.95 2.6 3.75Z")),
+        icon("house", "home, start")
+            .line(path("M4 11.2a3 3 0 0 1 1-2.2l5-4.4a3 3 0 0 1 4 0l5 4.4a3 3 0 0 1 1 2.2V18a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3Z"))
+            .solid(path("M10.25 14.75a1.75 1.75 0 0 1 3.5 0v2.9c0 .4-.2.6-.6.6h-2.3c-.4 0-.6-.2-.6-.6Z"))
+            .moves("pop"),
+        icon("info", "about, help, details")
+            .line(circle(12.0, 12.0, 9.0))
+            .solid(circle(12.0, 8.0, 1.35))
+            .heavy(path("M12 11.75v4.5"))
+            .moves("pop"),
+        icon("kanban", "board, tasks")
+            .line(path("M6 5v11M18 5v14"))
+            .heavy(path("M12 5v6")),
+        icon("languages", "translate, language")
+            .line(path("M3.5 5.5h9M8 3.25V5.5M10.5 5.5c-.8 4-3.2 7-6.5 8.5M5.5 8.5c1.2 2.3 3 4 5 5"))
+            .heavy(path("M12.75 20.25l4-9 4 9M14.25 17.25h5")),
+        icon("layers", "stack, levels")
+            .line(rounded([at(12.0, 3.0), at(21.0, 8.0), at(12.0, 13.0), at(3.0, 8.0)], 1.5))
+            .line(path("M3.5 12.5l7 3.9a3 3 0 0 0 3 0l7-3.9M3.5 16.5l7 3.9a3 3 0 0 0 3 0l7-3.9")),
+        icon("layout-dashboard", "widgets, overview")
+            .line(rect(3.5, 3.5, 7.0, 9.0, 2.0))
+            .line(rect(13.5, 11.5, 7.0, 9.0, 2.0))
+            .line(rect(3.5, 16.0, 7.0, 4.5, 1.75))
+            .solid(rect(14.0, 4.0, 6.0, 4.0, 1.5)),
+        icon("layout-grid", "dashboard, tiles, apps")
+            .line(rect(3.5, 3.5, 7.0, 7.0, 2.0))
+            .line(rect(13.5, 3.5, 7.0, 7.0, 2.0))
+            .line(rect(3.5, 13.5, 7.0, 7.0, 2.0))
+            .solid(rect(14.0, 14.0, 6.0, 6.0, 1.75)),
+        icon("layout-list", "rows, view")
+            .line(rect(3.5, 4.0, 6.5, 6.5, 2.0))
+            .line(rect(3.5, 13.5, 6.5, 6.5, 2.0))
+            .line(path("M13.5 9.25H18M13.5 18.75H18"))
+            .heavy(path("M13.5 5.5h7M13.5 15h7")),
+        icon("life-buoy", "help, support")
+            .line(circle(12.0, 12.0, 9.0))
+            .line(circle(12.0, 12.0, 3.75))
+            .heavy(path("M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3")),
+        icon("lightbulb", "idea, tip, light")
+            .line(path("M9 17.5c0-1.5-.8-2.4-1.7-3.4a6.5 6.5 0 1 1 9.4 0c-.9 1-1.7 1.9-1.7 3.4Z"))
+            .heavy(path("M10.25 20.75h3.5"))
+            .moves("blink"),
+        icon("lightbulb-off", "dark, no idea")
+            .line(path("M9 17.5c0-1.5-.8-2.4-1.7-3.4a6.5 6.5 0 1 1 9.4 0c-.9 1-1.7 1.9-1.7 3.4ZM10.25 20.75h3.5"))
+            .heavy(path("M4 4l16 16"))
+            .moves("draw"),
+        icon("link", "url, chain, connect")
+            .line(path("M10 7.5l2.1-2.1a4.6 4.6 0 0 1 6.5 6.5L16.5 14M14 16.5l-2.1 2.1a4.6 4.6 0 0 1-6.5-6.5L7.5 10"))
+            .heavy(path("M9.5 14.5l5-5")),
+        icon("link-2", "url, chain")
+            .line(path("M9.5 7.5h-2a4.5 4.5 0 0 0 0 9h2M14.5 7.5h2a4.5 4.5 0 0 1 0 9h-2"))
+            .heavy(path("M8.5 12h7")),
+        icon("list", "items, menu")
+            .line(path("M9 6h11M9 12h11M9 18h11"))
+            .solid(circle(4.75, 6.0, 1.4))
+            .solid(circle(4.75, 12.0, 1.4))
+            .solid(circle(4.75, 18.0, 1.4)),
+        icon("list-filter", "sort, narrow")
+            .line(path("M4 6.5h16M7.5 12h9M10.5 17.5h3")),
+        icon("list-plus", "add to list")
+            .line(path("M4 6h16M4 12h16M4 18h8"))
+            .heavy(path("M18 15.5v5.25M15.375 18.125h5.25"))
+            .moves("pop"),
+        icon("list-todo", "tasks, checklist")
+            .line(rect(3.5, 4.0, 5.5, 5.5, 1.75))
+            .line(path("M12.5 6.75H20.5M12.5 17.25H20.5"))
+            .heavy(path("M3.75 17.25l1.75 1.75 3.25-3.5"))
+            .moves("draw"),
+        icon("loader", "spinner, loading, wait")
+            .line(path("M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 5.3l-2.8 2.8M8.1 15.9l-2.8 2.8"))
+            .heavy(path("M12 2.75v3.75"))
+            .moves("spin"),
+        icon("loader-circle", "spinner, loading, wait")
+            .line(path("M20.16 15.8A9 9 0 1 1 8.2 3.84"))
+            .heavy(path("M12 3a9 9 0 0 1 9 9"))
+            .moves("spin"),
+        icon("loader-pinwheel", "spinner, loading")
+            .line(circle(12.0, 12.0, 9.0))
+            .line(path("M12 12a4.5 4.5 0 0 1 0-9M12 12a4.5 4.5 0 0 1 7.8 4.5M12 12a4.5 4.5 0 0 1-7.8 4.5"))
+            .solid(circle(12.0, 12.0, 1.6))
+            .moves("spin"),
+        icon("maximize", "fullscreen, expand")
+            .line(path("M4 9V7a3 3 0 0 1 3-3h2M15 4h2a3 3 0 0 1 3 3v2M20 15v2a3 3 0 0 1-3 3h-2M9 20H7a3 3 0 0 1-3-3v-2")),
+        icon("maximize-2", "expand, larger")
+            .line(path("M13.5 10.5l5.5-5.5M10.5 13.5 5 19"))
+            .heavy(path("M14.5 4.25h5.25V9.5M9.5 19.75H4.25V14.5")),
+        icon("menu", "navigation, hamburger")
+            .line(path("M4 6h16M4 12h16M4 18h16")),
+        icon("minimize", "smaller, exit fullscreen")
+            .line(path("M9 4v2a3 3 0 0 1-3 3H4M15 4v2a3 3 0 0 0 3 3h2M20 15h-2a3 3 0 0 0-3 3v2M9 20v-2a3 3 0 0 0-3-3H4")),
+        icon("minimize-2", "shrink, smaller")
+            .line(path("M20 4l-5.5 5.5M4 20l5.5-5.5"))
+            .heavy(path("M13.75 5v5.25H19M10.25 19v-5.25H5")),
+        icon("minus", "remove, less")
+            .line(path("M4 12h16")),
+        icon("mouse-pointer", "cursor, select")
+            .line(path("M5.5 4.2l5 14.5c.3 1 1.7 1 2 0l1.7-4.5 4.5-1.7c1-.3 1-1.7 0-2L5.9 3.9a.3.3 0 0 0-.4.3Z"))
+            .heavy(path("M15 15l5 5")),
+        icon("mouse-pointer-2", "cursor, select")
+            .line(path("M5.7 4.1l13.5 5.2c1 .4 1 1.8-.1 2.1l-5.6 1.7-1.8 5.7c-.3 1-1.7 1.1-2.1.1L4.2 5.6c-.4-.9.5-1.9 1.5-1.5Z")),
+        icon("mouse-pointer-click", "cursor, press, tap")
+            .line(path("M10.1 9l9.4 3.6c.9.4.9 1.6-.1 1.9l-3.9 1.2-1.3 4c-.3.9-1.5.9-1.9.1L8.6 10.5c-.4-.9.6-1.9 1.5-1.5Z"))
+            .heavy(path("M9 3.25v1.5M3.25 9h1.5M4.9 4.9l1 1")),
+        icon("octagon", "shape, stop")
+            .line(rounded([at(8.3, 3.0), at(15.7, 3.0), at(21.0, 8.3), at(21.0, 15.7), at(15.7, 21.0), at(8.3, 21.0), at(3.0, 15.7), at(3.0, 8.3)], 1.2)),
+        icon("octagon-alert", "stop, error, danger")
+            .line(rounded([at(8.3, 3.0), at(15.7, 3.0), at(21.0, 8.3), at(21.0, 15.7), at(15.7, 21.0), at(8.3, 21.0), at(3.0, 15.7), at(3.0, 8.3)], 1.2))
+            .solid(circle(12.0, 16.0, 1.35))
+            .heavy(path("M12 7.5v5"))
+            .moves("pop"),
+        icon("octagon-x", "stop, error")
+            .line(rounded([at(8.3, 3.0), at(15.7, 3.0), at(21.0, 8.3), at(21.0, 15.7), at(15.7, 21.0), at(8.3, 21.0), at(3.0, 15.7), at(3.0, 8.3)], 1.2))
+            .heavy(path("M9.25 9.25l5.5 5.5M14.75 9.25l-5.5 5.5"))
+            .moves("draw"),
+        icon("paint-bucket", "fill, colour")
+            .line(path("M10.5 3.5l8.5 8.5-6.8 6.8a2.5 2.5 0 0 1-3.5 0l-5-5a2.5 2.5 0 0 1 0-3.5l6.8-6.8ZM3.5 12h15.5"))
+            .solid(path("M20.5 15.5c1 1.4 1.5 2.3 1.5 3.2a1.7 1.7 0 0 1-3.4 0c0-.9.7-1.8 1.9-3.2Z")),
+        icon("paintbrush", "draw, colour, design")
+            .line(path("M20.5 3.5c-4 1-8.5 4.5-10.5 8.5l2 2c4-2 7.5-6.5 8.5-10.5Z"))
+            .solid(path("M8.5 13.75c-2.3-.2-3.7 1-4 3-.2 1.4-.7 2-1.5 2.6 2.5 1.6 7.2 1.1 7.7-2.6a2.7 2.7 0 0 0-2.2-3Z")),
+        icon("palette", "colour, theme, design")
+            .line(path("M12 3a9 9 0 1 0 0 18c1.5 0 2.3-1 2.3-2.1 0-1.5-1.3-1.7-1.3-2.9 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4C21 6.2 17 3 12 3Z"))
+            .solid(circle(8.0, 8.5, 1.25))
+            .solid(circle(12.5, 6.75, 1.25))
+            .solid(circle(16.5, 9.0, 1.25))
+            .solid(circle(6.9, 12.75, 1.25))
+            .moves("pop"),
+        icon("panel-bottom", "footer, layout")
+            .line(rect(3.0, 4.0, 18.0, 16.0, 3.5))
+            .line(path("M3 14.5h18"))
+            .heavy(path("M7 17.25h3")),
+        icon("panel-left", "sidebar, layout")
+            .line(rect(3.0, 4.0, 18.0, 16.0, 3.5))
+            .line(path("M9.5 4v16"))
+            .heavy(path("M6.25 8.5v2.5")),
+        icon("panel-left-close", "hide sidebar, collapse")
+            .line(rect(3.0, 4.0, 18.0, 16.0, 3.5))
+            .line(path("M9.5 4v16"))
+            .heavy(path("M16.5 9.25 13.75 12l2.75 2.75"))
+            .moves("left"),
+        icon("panel-left-open", "show sidebar, expand")
+            .line(rect(3.0, 4.0, 18.0, 16.0, 3.5))
+            .line(path("M9.5 4v16"))
+            .heavy(path("M14 9.25 16.75 12 14 14.75"))
+            .moves("right"),
+        icon("panel-right", "sidebar, layout")
+            .line(rect(3.0, 4.0, 18.0, 16.0, 3.5))
+            .line(path("M14.5 4v16"))
+            .heavy(path("M17.75 8.5v2.5")),
+        icon("panel-top", "header, layout")
+            .line(rect(3.0, 4.0, 18.0, 16.0, 3.5))
+            .line(path("M3 9.5h18"))
+            .heavy(path("M7 6.75h3")),
+        icon("pen", "edit, write")
+            .line(path("M4 20l1.25-4.75L16 4.5a2.475 2.475 0 0 1 3.5 3.5L8.75 18.75ZM13.75 6.75l3.5 3.5")),
+        icon("pen-line", "edit, sign, write")
+            .line(path("M4.25 19.75l1-4.25L15.7 5.05a2.3 2.3 0 0 1 3.25 3.25L8.5 18.75Z"))
+            .solid(path("M3.3 19.9 4.35 15.5 8.5 19.65 4.1 20.7a.7.7 0 0 1-.8-.8Z"))
+            .heavy(path("M13.5 20.25H20"))
+            .moves("draw"),
+        icon("pencil", "edit, write, change")
+            .line(path("M4.25 19.75l1-4.25L15.7 5.05a2.3 2.3 0 0 1 3.25 3.25L8.5 18.75Z"))
+            .solid(path("M3.3 19.9 4.35 15.5 8.5 19.65 4.1 20.7a.7.7 0 0 1-.8-.8Z")),
+        icon("pentagon", "shape")
+            .line(rounded([at(12.0, 2.5), at(21.5, 9.6), at(17.9, 20.8), at(6.1, 20.8), at(2.5, 9.6)], 2.2)),
+        icon("pin", "fix, attach, keep")
+            .line(path("M8.5 3.5h7M9.5 3.5v5.2c0 .8-.4 1.5-1 2l-1.7 1.4c-1 .9-.4 2.9 1 2.9h8.4c1.4 0 2-2 1-2.9l-1.7-1.4c-.6-.5-1-1.2-1-2V3.5"))
+            .heavy(path("M12 16v4.75")),
+        icon("pipette", "colour picker, eyedropper")
+            .line(path("M12.5 7.5 4.7 15.3A2.5 2.5 0 0 0 4 17v3h3a2.5 2.5 0 0 0 1.7-.7L16.5 11.5"))
+            .solid(path("M11 5.9a1.1 1.1 0 0 1 1.6 0l.7.7 2.2-2.3a2.97 2.97 0 0 1 4.2 4.2l-2.3 2.2.7.7a1.1 1.1 0 0 1-1.6 1.6L11 7.5a1.1 1.1 0 0 1 0-1.6Z")),
+        icon("plus", "add, new, create")
+            .line(path("M12 4v16M4 12h16")),
+        icon("pointer", "press, touch, tap")
+            .line(path("M9 13.5V5a1.75 1.75 0 0 1 3.5 0v6l4 .9a3 3 0 0 1 2.4 3.2l-.4 3A3.5 3.5 0 0 1 15 21h-2.5a4.5 4.5 0 0 1-3.8-2L5.5 15.2a1.6 1.6 0 0 1 2.3-2.2Z")),
+        icon("power", "on, off, shut down")
+            .line(path("M7 6.5a8 8 0 1 0 10 0"))
+            .heavy(path("M12 3.25v8")),
+        icon("puzzle", "plugin, extension, module")
+            .line(path("M10 4.5a2 2 0 1 1 4 0V6h3.5a2 2 0 0 1 2 2v3.5H18a2 2 0 1 0 0 4h1.5V18a2 2 0 0 1-2 2H14v-1.5a2 2 0 1 0-4 0V20H6.5a2 2 0 0 1-2-2v-3.5H6a2 2 0 1 0 0-4H4.5V8a2 2 0 0 1 2-2H10Z")),
+        icon("qr-code", "scan, code")
+            .line(rect(3.5, 3.5, 6.5, 6.5, 1.75))
+            .line(rect(14.0, 3.5, 6.5, 6.5, 1.75))
+            .line(rect(3.5, 14.0, 6.5, 6.5, 1.75))
+            .line(path("M14 14h2.5v2.5M20.5 14v.01M20.5 17.5v3h-3M14 20.5v.01")),
+        icon("rows-2", "split, layout")
+            .line(rect(3.0, 4.0, 18.0, 16.0, 3.5))
+            .line(path("M3 12h18")),
+        icon("ruler", "measure, size")
+            .line(path("M3.6 15.6 15.6 3.6a2 2 0 0 1 2.8 0l2 2a2 2 0 0 1 0 2.8L8.4 20.4a2 2 0 0 1-2.8 0l-2-2a2 2 0 0 1 0-2.8Z"))
+            .heavy(path("M13.5 6.5l1.75 1.75M10 10l1.75 1.75M6.5 13.5l1.75 1.75")),
+        icon("save", "store, disk")
+            .line(path("M6.5 4h9a2 2 0 0 1 1.4.6l2.5 2.5a2 2 0 0 1 .6 1.4V17a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6.5A2.5 2.5 0 0 1 6.5 4ZM8.25 20v-4a1.5 1.5 0 0 1 1.5-1.5h4.5a1.5 1.5 0 0 1 1.5 1.5v4"))
+            .heavy(path("M8.5 8.25h4.5")),
+        icon("scan", "read, code, focus")
+            .line(path("M4 9V7a3 3 0 0 1 3-3h2M15 4h2a3 3 0 0 1 3 3v2M20 15v2a3 3 0 0 1-3 3h-2M9 20H7a3 3 0 0 1-3-3v-2"))
+            .heavy(path("M7.75 12h8.5"))
+            .moves("draw"),
+        icon("scissors", "cut")
+            .line(circle(6.5, 6.5, 2.75))
+            .line(circle(6.5, 17.5, 2.75))
+            .line(path("M8.9 8 20 17.5M8.9 16 20 6.5")),
+        icon("search", "find, look, zoom")
+            .line(circle(10.5, 10.5, 7.0))
+            .heavy(path("M16.2 16.2 20.5 20.5"))
+            .moves("pop"),
+        icon("search-check", "found, match")
+            .line(circle(10.5, 10.5, 7.0))
+            .line(path("M15.5 15.5l5 5"))
+            .heavy(path("M7.5 10.75l2 2 3.75-4"))
+            .moves("draw"),
+        icon("search-x", "nothing found")
+            .line(circle(10.5, 10.5, 7.0))
+            .line(path("M15.5 15.5l5 5"))
+            .heavy(path("M8.6 8.6l3.8 3.8M12.4 8.6l-3.8 3.8"))
+            .moves("draw"),
+        icon("settings", "preferences, gear, options")
+            .line(path("M18.36 9.31L21.03 9.79L21.03 14.21L18.36 14.69L17.5 16.16L18.43 18.72L14.6 20.93L12.85 18.85L11.15 18.85L9.4 20.93L5.57 18.72L6.5 16.16L5.64 14.69L2.97 14.21L2.97 9.79L5.64 9.31L6.5 7.84L5.57 5.28L9.4 3.07L11.15 5.15L12.85 5.15L14.6 3.07L18.43 5.28L17.5 7.84Z"))
+            .solid(circle(12.0, 12.0, 1.9))
+            .moves("turn"),
+        icon("settings-2", "controls, switches")
+            .line(path("M4 7h9M11 17h9"))
+            .line(circle(7.0, 17.0, 2.75))
+            .solid(circle(17.0, 7.0, 3.0))
+            .moves("pop"),
+        icon("shapes", "objects, categories")
+            .line(rect(3.5, 13.5, 7.0, 7.0, 2.0))
+            .line(circle(17.0, 17.0, 3.5))
+            .solid(rounded([at(12.0, 2.5), at(16.5, 10.25), at(7.5, 10.25)], 1.2))
+            .moves("pop"),
+        icon("share", "send, ios, export")
+            .line(path("M8 9.5H7a2.5 2.5 0 0 0-2.5 2.5v6A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-6A2.5 2.5 0 0 0 17 9.5h-1M12 14.5V4"))
+            .heavy(path("M8.5 6.5 12 3l3.5 3.5"))
+            .moves("up"),
+        icon("share-2", "send, social, network")
+            .line(circle(18.0, 5.5, 2.5))
+            .line(circle(18.0, 18.5, 2.5))
+            .line(path("M8.4 10.7l7.4-4M8.4 13.3l7.4 4"))
+            .solid(circle(6.0, 12.0, 2.6)),
+        icon("shrink", "smaller, exit fullscreen")
+            .line(path("M3.5 3.5l4.5 4.5M20.5 3.5l-4.5 4.5M3.5 20.5l4.5-4.5M20.5 20.5l-4.5-4.5"))
+            .heavy(path("M8.75 5.25v3.5H5.25M15.25 5.25v3.5h3.5M8.75 18.75v-3.5H5.25M15.25 18.75v-3.5h3.5")),
+        icon("sliders-horizontal", "settings, controls, filter")
+            .line(path("M3.5 7.5H12M16.5 7.5h4M3.5 16.5h4M12 16.5h8.5"))
+            .solid(circle(14.25, 7.5, 2.4))
+            .solid(circle(9.75, 16.5, 2.4)),
+        icon("sliders-vertical", "settings, controls, mixer")
+            .line(path("M7.5 3.5v17M16.5 3.5v17"))
+            .solid(circle(7.5, 9.0, 2.4))
+            .solid(circle(16.5, 15.0, 2.4)),
+        icon("sparkle", "ai, magic, new")
+            .line(path("M10.7 4.2c.4-1.3 2.2-1.3 2.6 0l1.1 3.5a3 3 0 0 0 1.9 1.9l3.5 1.1c1.3.4 1.3 2.2 0 2.6l-3.5 1.1a3 3 0 0 0-1.9 1.9l-1.1 3.5c-.4 1.3-2.2 1.3-2.6 0l-1.1-3.5a3 3 0 0 0-1.9-1.9l-3.5-1.1c-1.3-.4-1.3-2.2 0-2.6l3.5-1.1a3 3 0 0 0 1.9-1.9Z")),
+        icon("sparkles", "magic, ai, new")
+            .line(path("M10 5.5c.6 4.5 2.5 6.4 7 7-4.5.6-6.4 2.5-7 7-.6-4.5-2.5-6.4-7-7 4.5-.6 6.4-2.5 7-7Z"))
+            .heavy(path("M18.5 3.25v4.5M16.25 5.5h4.5"))
+            .moves("pop"),
+        icon("square", "shape, stop, checkbox")
+            .line(rect(3.5, 3.5, 17.0, 17.0, 4.0)),
+        icon("square-check", "checkbox, done")
+            .line(rect(3.5, 3.5, 17.0, 17.0, 4.0))
+            .heavy(path("M8.25 12.25l2.6 2.6 5-5.35"))
+            .moves("draw"),
+        icon("square-kanban", "board, tasks, project")
+            .line(rect(3.5, 3.5, 17.0, 17.0, 4.0))
+            .heavy(path("M8 8.25v7.5M12 8.25v3.5M16 8.25v5.5")),
+        icon("square-minus", "remove, collapse")
+            .line(rect(3.5, 3.5, 17.0, 17.0, 4.0))
+            .heavy(path("M8.25 12h7.5"))
+            .moves("pop"),
+        icon("square-pen", "edit, write, compose")
+            .line(path("M11.5 4h-4A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-4M10 14l.7-2.9 7.7-7.7a1.55 1.55 0 0 1 2.2 2.2l-7.7 7.7Z"))
+            .solid(path("M9 14.9 9.9 11 13 14.1Z")),
+        icon("square-plus", "add, new")
+            .line(rect(3.5, 3.5, 17.0, 17.0, 4.0))
+            .heavy(path("M12 8.25v7.5M8.25 12h7.5"))
+            .moves("pop"),
+        icon("square-x", "close, remove")
+            .line(rect(3.5, 3.5, 17.0, 17.0, 4.0))
+            .heavy(path("M9.25 9.25l5.5 5.5M14.75 9.25l-5.5 5.5"))
+            .moves("draw"),
+        icon("star", "favourite, rating")
+            .line(star(12.0, 12.6, 9.6, 4.9, 1.6)),
+        icon("star-half", "rating, half")
+            .line(path("M12 17.86Q11.3 17.86 10.57 18.22L7.78 19.64Q6.36 20.37 6.61 18.79L7.09 15.69Q7.34 14.11 6.21 12.98L4 10.77Q2.87 9.63 4.45 9.38L7.54 8.89Q9.12 8.64 9.85 7.21L11.27 4.42Q11.6 3.7 12 3.7Z")),
+        icon("star-off", "remove favourite")
+            .line(star(12.0, 12.6, 9.6, 4.9, 1.6))
+            .heavy(path("M4 4l16 16"))
+            .moves("draw"),
+        icon("table", "grid, data, cells")
+            .line(rect(3.0, 4.0, 18.0, 16.0, 3.5))
+            .line(path("M3 9.5h18M3 14.75h18M11 9.5V20")),
+        icon("target", "goal, aim, focus")
+            .line(circle(12.0, 12.0, 9.0))
+            .line(circle(12.0, 12.0, 5.25))
+            .solid(circle(12.0, 12.0, 1.75))
+            .moves("pop"),
+        icon("thumbs-down", "dislike, bad, vote")
+            .line(path("M8 12.5l3.2 7.2a1.3 1.3 0 0 0 1.2.8A2.4 2.4 0 0 0 14.8 18.1V14.5h3.7a2.5 2.5 0 0 0 2.5-2.9l-.9-5.6A2.9 2.9 0 0 0 17.2 3.5H11a3 3 0 0 0-3 3Z"))
+            .heavy(path("M4.25 4v8.5"))
+            .moves("pop"),
+        icon("thumbs-up", "like, good, vote")
+            .line(path("M8 11.5l3.2-7.2a1.3 1.3 0 0 1 1.2-.8A2.4 2.4 0 0 1 14.8 5.9V9.5h3.7a2.5 2.5 0 0 1 2.5 2.9l-.9 5.6a2.9 2.9 0 0 1-2.9 2.5H11a3 3 0 0 1-3-3Z"))
+            .heavy(path("M4.25 11.5v8.5"))
+            .moves("pop"),
+        icon("timer", "stopwatch, countdown")
+            .line(circle(12.0, 13.5, 7.5))
+            .line(path("M9.5 2.75h5"))
+            .heavy(path("M12 13.5l2.75-2.75")),
+        icon("toggle-left", "switch, off")
+            .line(rect(2.5, 6.5, 19.0, 11.0, 5.5))
+            .solid(circle(8.0, 12.0, 2.6))
+            .moves("left"),
+        icon("toggle-right", "switch, on")
+            .line(rect(2.5, 6.5, 19.0, 11.0, 5.5))
+            .solid(circle(16.0, 12.0, 2.6))
+            .moves("right"),
+        icon("trash", "delete, remove, bin")
+            .line(path("M5.7 10.25l.6 8A3 3 0 0 0 9.3 21h5.4a3 3 0 0 0 3-2.75l.6-8M10 11.5v5.5M14 11.5v5.5"))
+            .solid(path("M9.4 5l.35-1.25A1.3 1.3 0 0 1 11 2.75h2a1.3 1.3 0 0 1 1.25 1L14.6 5H20a1.125 1.125 0 0 1 0 2.25H4A1.125 1.125 0 0 1 4 5Z"))
+            .moves("lift"),
+        icon("trash-2", "delete, remove, bin")
+            .line(path("M5.7 10.25l.6 8A3 3 0 0 0 9.3 21h5.4a3 3 0 0 0 3-2.75l.6-8"))
+            .solid(path("M9.4 5l.35-1.25A1.3 1.3 0 0 1 11 2.75h2a1.3 1.3 0 0 1 1.25 1L14.6 5H20a1.125 1.125 0 0 1 0 2.25H4A1.125 1.125 0 0 1 4 5Z"))
+            .moves("lift"),
+        icon("triangle", "shape, play")
+            .line(rounded([at(12.0, 3.0), at(22.0, 20.5), at(2.0, 20.5)], 3.0)),
+        icon("triangle-alert", "warning, danger, caution")
+            .line(path("M9.6 4.9a2.8 2.8 0 0 1 4.8 0l6.6 11.4a2.8 2.8 0 0 1-2.4 4.2H5.4A2.8 2.8 0 0 1 3 16.3Z"))
+            .solid(circle(12.0, 17.0, 1.35))
+            .heavy(path("M12 9.25v4.25"))
+            .moves("pop"),
+        icon("unlink", "remove link, broken")
+            .line(path("M10 7.5l2.1-2.1a4.6 4.6 0 0 1 6.5 6.5L16.5 14M14 16.5l-2.1 2.1a4.6 4.6 0 0 1-6.5-6.5L7.5 10"))
+            .heavy(path("M7.75 3v2M3 7.75h2M16.25 19v2M19 16.25h2")),
+        icon("vector-square", "path, draw, points")
+            .line(path("M8 5.5h8M8 18.5h8M5.5 8v8M18.5 8v8"))
+            .solid(rect(3.25, 3.25, 4.5, 4.5, 1.25))
+            .solid(rect(16.25, 3.25, 4.5, 4.5, 1.25))
+            .solid(rect(3.25, 16.25, 4.5, 4.5, 1.25))
+            .solid(rect(16.25, 16.25, 4.5, 4.5, 1.25)),
+        icon("wand-sparkles", "magic, ai, automatic")
+            .line(path("M4.5 17 14.5 7a1.77 1.77 0 0 1 2.5 2.5l-10 10A1.77 1.77 0 0 1 4.5 17ZM12.25 9.25l2.5 2.5"))
+            .heavy(path("M19 13.5v4M17 15.5h4M8 3.25v4M6 5.25h4"))
+            .moves("pop"),
+        icon("wrench", "tool, repair, settings")
+            .line(path("M20.3 7.2l-3.3 3.3-3-.5-.5-3 3.3-3.3a5.3 5.3 0 0 0-6.8 6.8L4.2 16.3a2.5 2.5 0 0 0 3.5 3.5l5.8-5.8a5.3 5.3 0 0 0 6.8-6.8Z")),
+        icon("x", "close, cancel, remove")
+            .line(path("M5.5 5.5l13 13M18.5 5.5l-13 13")),
+        icon("zap-off", "no power, disabled")
+            .line(path("M13 2.9 4.6 12.8c-.6.7-.1 1.7.8 1.7H11l-1 6.2c-.1.5.5.8.9.4l8.5-9.9c.6-.7.1-1.7-.8-1.7H13l1-6.2c.1-.6-.6-.9-1-.4Z"))
+            .heavy(path("M4 4l16 16"))
+            .moves("draw"),
+        icon("zoom-in", "magnify, larger")
+            .line(circle(10.5, 10.5, 7.0))
+            .line(path("M15.5 15.5l5 5"))
+            .heavy(path("M10.5 7.75v5.5M7.75 10.5h5.5")),
+        icon("zoom-out", "smaller")
+            .line(circle(10.5, 10.5, 7.0))
+            .line(path("M15.5 15.5l5 5"))
+            .heavy(path("M7.75 10.5h5.5")),
+    ]
+}

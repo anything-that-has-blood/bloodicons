@@ -1,0 +1,8 @@
+/// Bloodicons: a line icon pack for the web. One thin line, one solid part.
+Package {
+    name: "bloodicons"
+    version: "0.1.0"
+    caps: [.Env, .Fs, .Stdio]
+    entry: "bloodicons.main"
+    src: "src"
+}

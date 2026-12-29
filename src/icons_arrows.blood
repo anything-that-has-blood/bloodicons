@@ -1,0 +1,222 @@
+/// Icons about arrows.
+namespace bloodicons
+
+pub fn arrows_icons() -> Vec<Icon> {
+    [
+        icon("arrow-down", "direction, bottom")
+            .line(path("M12 4v15"))
+            .heavy(path("M6 14l6 6 6-6"))
+            .moves("down"),
+        icon("arrow-down-a-z", "sort, alphabet")
+            .line(path("M6.5 4v15.5M14.5 10.25l3-7 3 7M15.5 8h4M14.75 14h5.5l-5.5 6.5h5.5"))
+            .heavy(path("M3 16.5 6.5 20l3.5-3.5"))
+            .moves("down"),
+        icon("arrow-down-left", "direction, incoming")
+            .line(path("M18 6 7 17"))
+            .heavy(path("M15 18H6V9")),
+        icon("arrow-down-right", "direction")
+            .line(path("M6 6l11 11"))
+            .heavy(path("M9 18h9V9")),
+        icon("arrow-down-to-line", "download, bottom")
+            .line(path("M12 3.5v11M5 20.25h14"))
+            .heavy(path("M7 10.75l5 5 5-5"))
+            .moves("down"),
+        icon("arrow-left", "direction, back, previous")
+            .line(path("M20 12H5"))
+            .heavy(path("M10 6l-6 6 6 6"))
+            .moves("left"),
+        icon("arrow-left-right", "swap, exchange")
+            .line(path("M4 7.5h15M20 16.5H5"))
+            .heavy(path("M16 3.75l3.75 3.75L16 11.25M8 12.75 4.25 16.5 8 20.25")),
+        icon("arrow-right", "direction, next, forward")
+            .line(path("M4 12h15"))
+            .heavy(path("M14 6l6 6-6 6"))
+            .moves("right"),
+        icon("arrow-up", "direction, top")
+            .line(path("M12 20V5"))
+            .heavy(path("M6 10 12 4l6 6"))
+            .moves("up"),
+        icon("arrow-up-a-z", "sort, alphabet")
+            .line(path("M6.5 20V4.5M14.5 10.25l3-7 3 7M15.5 8h4M14.75 14h5.5l-5.5 6.5h5.5"))
+            .heavy(path("M3 7.5 6.5 4 10 7.5"))
+            .moves("up"),
+        icon("arrow-up-down", "sort, order")
+            .line(path("M7.5 20V5M16.5 4v15"))
+            .heavy(path("M3.75 8 7.5 4.25 11.25 8M12.75 16l3.75 3.75L20.25 16")),
+        icon("arrow-up-left", "direction")
+            .line(path("M18 18 7 7"))
+            .heavy(path("M15 6H6v9")),
+        icon("arrow-up-right", "direction, open, growth")
+            .line(path("M6 18 17 7"))
+            .heavy(path("M9 6h9v9"))
+            .moves("out"),
+        icon("arrow-up-to-line", "upload, top")
+            .line(path("M12 20.5v-11M5 3.75h14"))
+            .heavy(path("M7 13.25l5-5 5 5"))
+            .moves("up"),
+        icon("chevron-down", "expand, dropdown, select")
+            .line(path("M5.5 9 12 15.5 18.5 9")),
+        icon("chevron-first", "start, first page")
+            .line(path("M18 6l-6 6 6 6"))
+            .heavy(path("M6.5 6v12")),
+        icon("chevron-last", "end, last page")
+            .line(path("M6 6l6 6-6 6"))
+            .heavy(path("M17.5 6v12")),
+        icon("chevron-left", "back, previous")
+            .line(path("M15 5.5 8.5 12l6.5 6.5")),
+        icon("chevron-right", "next, forward")
+            .line(path("M9 5.5 15.5 12 9 18.5")),
+        icon("chevron-up", "collapse, up")
+            .line(path("M5.5 15 12 8.5l6.5 6.5")),
+        icon("chevrons-down", "bottom, expand")
+            .line(path("M6 5.5l6 6 6-6"))
+            .heavy(path("M6 12.5l6 6 6-6"))
+            .moves("down"),
+        icon("chevrons-left", "first, back")
+            .line(path("M18.5 6l-6 6 6 6"))
+            .heavy(path("M11.5 6l-6 6 6 6"))
+            .moves("left"),
+        icon("chevrons-left-right", "resize, width")
+            .line(path("M9 7.5 4.5 12 9 16.5M15 7.5l4.5 4.5-4.5 4.5")),
+        icon("chevrons-right", "last, forward")
+            .line(path("M5.5 6l6 6-6 6"))
+            .heavy(path("M12.5 6l6 6-6 6"))
+            .moves("right"),
+        icon("chevrons-up", "top, collapse")
+            .line(path("M6 18.5l6-6 6 6"))
+            .heavy(path("M6 11.5l6-6 6 6"))
+            .moves("up"),
+        icon("chevrons-up-down", "select, sort")
+            .line(path("M7.5 9 12 4.5 16.5 9M7.5 15l4.5 4.5 4.5-4.5")),
+        icon("circle-arrow-down", "direction, bottom")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M12 8v7.75M8.75 12.75 12 16l3.25-3.25"))
+            .moves("down"),
+        icon("circle-arrow-left", "direction, back")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M16 12H8.25M11.25 8.75 8 12l3.25 3.25"))
+            .moves("left"),
+        icon("circle-arrow-right", "direction, next")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M8 12h7.75M12.75 8.75 16 12l-3.25 3.25"))
+            .moves("right"),
+        icon("circle-arrow-up", "direction, top")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M12 16V8.25M8.75 11.25 12 8l3.25 3.25"))
+            .moves("up"),
+        icon("circle-chevron-down", "down, expand")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M8.5 10.25 12 13.75l3.5-3.5"))
+            .moves("down"),
+        icon("circle-chevron-left", "back, previous")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M13.75 8.5 10.25 12l3.5 3.5"))
+            .moves("left"),
+        icon("circle-chevron-right", "next, forward")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M10.25 8.5 13.75 12l-3.5 3.5"))
+            .moves("right"),
+        icon("circle-chevron-up", "up, collapse")
+            .line(circle(12.0, 12.0, 9.0))
+            .heavy(path("M8.5 13.75 12 10.25l3.5 3.5"))
+            .moves("up"),
+        icon("corner-down-left", "enter, return, reply")
+            .line(path("M20 5v5a4 4 0 0 1-4 4H5"))
+            .heavy(path("M8.5 9.75 4.25 14l4.25 4.25"))
+            .moves("left"),
+        icon("corner-down-right", "indent, reply")
+            .line(path("M4 5v5a4 4 0 0 0 4 4h11"))
+            .heavy(path("M15.5 9.75 19.75 14l-4.25 4.25"))
+            .moves("right"),
+        icon("corner-up-left", "back, return")
+            .line(path("M20 19v-5a4 4 0 0 0-4-4H5"))
+            .heavy(path("M8.5 5.75 4.25 10l4.25 4.25"))
+            .moves("left"),
+        icon("corner-up-right", "forward, turn")
+            .line(path("M4 19v-5a4 4 0 0 1 4-4h11"))
+            .heavy(path("M15.5 5.75 19.75 10l-4.25 4.25"))
+            .moves("right"),
+        icon("download", "save, get")
+            .line(path("M3.5 15.5V17a4 4 0 0 0 4 4h9a4 4 0 0 0 4-4v-1.5M12 3v11"))
+            .heavy(path("M7.75 10.5 12 14.75l4.25-4.25"))
+            .moves("down"),
+        icon("external-link", "open, new tab")
+            .line(path("M11 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-4M11.5 12.5 19 5"))
+            .heavy(path("M15 4.25h4.75V9"))
+            .moves("out"),
+        icon("forward", "send on, share")
+            .line(path("M4 18.5v-1A5.5 5.5 0 0 1 9.5 12H19"))
+            .heavy(path("M15 7.25 19.75 12 15 16.75"))
+            .moves("right"),
+        icon("log-in", "sign in, enter")
+            .line(path("M14 4h3a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-3M4 12h10"))
+            .heavy(path("M10.25 7.75 14.5 12l-4.25 4.25"))
+            .moves("right"),
+        icon("log-out", "sign out, leave")
+            .line(path("M10 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h3M10 12h9.5"))
+            .heavy(path("M16 7.75 20.25 12 16 16.25"))
+            .moves("right"),
+        icon("move", "drag, pan")
+            .line(path("M12 4v16M4 12h16"))
+            .heavy(path("M9.25 5.75 12 3l2.75 2.75M9.25 18.25 12 21l2.75-2.75M5.75 9.25 3 12l2.75 2.75M18.25 9.25 21 12l-2.75 2.75")),
+        icon("move-horizontal", "width, resize")
+            .line(path("M5 12h14"))
+            .heavy(path("M7.5 8.5 4 12l3.5 3.5M16.5 8.5 20 12l-3.5 3.5")),
+        icon("move-vertical", "height, resize")
+            .line(path("M12 5v14"))
+            .heavy(path("M8.5 7.5 12 4l3.5 3.5M8.5 16.5 12 20l3.5-3.5")),
+        icon("redo", "again, repeat")
+            .line(path("M19.5 8.5A8.5 8.5 0 1 0 19 17"))
+            .heavy(path("M20 4v4.75h-4.75"))
+            .moves("turn"),
+        icon("redo-2", "repeat, forward")
+            .line(path("M19 9H9a5.5 5.5 0 0 0 0 11h4"))
+            .heavy(path("M15.5 4.75 19.75 9l-4.25 4.25"))
+            .moves("right"),
+        icon("refresh-ccw", "reload, sync")
+            .line(path("M4 12a8 8 0 0 0 14.3 4.9M20 12A8 8 0 0 0 5.7 7.1"))
+            .heavy(path("M5.25 3.25v4.25H9.5M18.75 20.75V16.5H14.5"))
+            .moves("turn"),
+        icon("refresh-cw", "reload, sync, update")
+            .line(path("M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"))
+            .heavy(path("M18.75 3.25v4.25H14.5M5.25 20.75V16.5H9.5"))
+            .moves("turn"),
+        icon("repeat", "loop, again")
+            .line(path("M4 11v-1a4 4 0 0 1 4-4h11M20 13v1a4 4 0 0 1-4 4H5"))
+            .heavy(path("M16.5 2.75 19.75 6 16.5 9.25M7.5 14.75 4.25 18l3.25 3.25")),
+        icon("reply", "answer, respond, back")
+            .line(path("M20 18.5v-1a5.5 5.5 0 0 0-5.5-5.5H5"))
+            .heavy(path("M9 7.25 4.25 12 9 16.75"))
+            .moves("left"),
+        icon("rotate-ccw", "undo, reset")
+            .line(path("M4.6 9A8 8 0 1 1 4 12"))
+            .heavy(path("M4.25 3.75V9H9.5"))
+            .moves("turn"),
+        icon("rotate-cw", "redo, refresh")
+            .line(path("M19.4 9A8 8 0 1 0 20 12"))
+            .heavy(path("M19.75 3.75V9H14.5"))
+            .moves("turn"),
+        icon("separator-horizontal", "divide, resize")
+            .line(path("M8.5 7.5 12 4l3.5 3.5M8.5 16.5 12 20l3.5-3.5"))
+            .heavy(path("M4 12h16")),
+        icon("shuffle", "random, mix")
+            .line(path("M3.5 7h2.8a4 4 0 0 1 3.3 1.7l4.8 6.6A4 4 0 0 0 17.7 17H20M3.5 17h2.8a4 4 0 0 0 3.3-1.7l.6-.9M13.8 9.6l.6-.9A4 4 0 0 1 17.7 7H20"))
+            .heavy(path("M17.75 3.75 21 7l-3.25 3.25M17.75 13.75 21 17l-3.25 3.25")),
+        icon("square-arrow-out-up-right", "open, external")
+            .line(path("M20 13v3.5a3.5 3.5 0 0 1-3.5 3.5h-9A3.5 3.5 0 0 1 4 16.5v-9A3.5 3.5 0 0 1 7.5 4H11M12 12l7-7"))
+            .heavy(path("M14.5 4h5.5v5.5"))
+            .moves("out"),
+        icon("undo", "back, revert")
+            .line(path("M4.5 8.5A8.5 8.5 0 1 1 5 17"))
+            .heavy(path("M4 4v4.75h4.75"))
+            .moves("turn"),
+        icon("undo-2", "back, revert")
+            .line(path("M5 9H15a5.5 5.5 0 0 1 0 11h-4"))
+            .heavy(path("M8.5 4.75 4.25 9l4.25 4.25"))
+            .moves("left"),
+        icon("upload", "send, export, cloud")
+            .line(path("M3.5 15.5V17a4 4 0 0 0 4 4h9a4 4 0 0 0 4-4v-1.5M12 15V4.5"))
+            .heavy(path("M7.75 8 12 3.75 16.25 8"))
+            .moves("up"),
+    ]
+}

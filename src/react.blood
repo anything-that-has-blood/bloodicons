@@ -1,0 +1,128 @@
+/// The npm package: React components, types, plain SVG and the movements.
+namespace bloodicons
+
+priv const VERSION: str = "0.1.0"
+
+priv const REACT_HEAD: str = r#"// Written by bloodicons.
+import { createElement as h, forwardRef } from "react"
+
+const COLOUR = "var(--bloodicons-solid, currentColor)"
+const make = (name, move, lines, solids, heavies) => {
+  const Icon = forwardRef(({ size = 24, solid, strokeWidth = 1.5, title, motion = move === "spin" ? "always" : undefined, className, style, children, ...rest }, ref) => {
+    const named = title || rest["aria-label"] || rest["aria-labelledby"]
+    let key = 0
+    return h("svg", {
+      ref, xmlns: "http://www.w3.org/2000/svg", width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth, strokeLinecap: "round", strokeLinejoin: "round",
+      role: named ? "img" : undefined, "aria-hidden": named ? undefined : true,
+      ...rest,
+      className: "bloodicons bloodicons-" + name + (className ? " " + className : ""),
+      "data-move": move && motion && motion !== "none" ? move : undefined, "data-motion": move && motion !== "none" ? motion : undefined,
+      style: solid ? { "--bloodicons-solid": solid, ...style } : style,
+    },
+      title ? h("title", null, title) : null,
+      ...lines.map(([tag, at]) => h(tag, { key: key++, ...at })),
+      ...solids.map(([tag, at]) => h(tag, { key: key++, className: "solid", fill: COLOUR, stroke: "none", ...at })),
+      ...heavies.map(([tag, at]) => h(tag, { key: key++, className: "solid", stroke: COLOUR, strokeWidth: strokeWidth * 1.5, pathLength: move === "draw" ? 100 : undefined, ...at })),
+      children)
+  })
+  Icon.displayName = name
+  return Icon
+}
+
+"#
+
+priv const TYPES_HEAD: str = r#"// Written by bloodicons.
+import type { ForwardRefExoticComponent, RefAttributes, SVGProps } from "react"
+
+export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "ref"> {
+  /** Width and height. Default 24. */
+  size?: number | string
+  /** The colour of the solid part. Default: `--bloodicons-solid`, or else the text colour. */
+  solid?: string
+  /** The thin line, on the grid of 24. The solid lines are 1.5 times as thick. Default 1.5. */
+  strokeWidth?: number
+  /** Says what the icon means, for screen readers. Without it the icon is hidden from them. */
+  title?: string
+  /** When the icon moves. Needs `bloodicons/motion.css`. `hover` also plays when the button or link around it is hovered. Loaders default to `always`. */
+  motion?: "hover" | "always" | "once" | "none"
+}
+export type Icon = ForwardRefExoticComponent<IconProps & RefAttributes<SVGSVGElement>>
+
+"#
+
+priv const PACKAGE_JSON: str = r#"{
+  "name": "bloodicons",
+  "version": "VERSION",
+  "description": "A line icon pack: one thin line, one solid part.",
+  "license": "MIT",
+  "homepage": "https://anything-that-has-blood.github.io/bloodicons/",
+  "repository": { "type": "git", "url": "git+https://github.com/anything-that-has-blood/bloodicons.git" },
+  "keywords": ["icons", "svg", "react", "line icons", "animated icons"],
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./motion.css": "./motion.css",
+    "./tags.json": "./tags.json",
+    "./svg/*": "./svg/*",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": { "react": ">=18" }
+}
+"#
+
+/// `circle-check` is `CircleCheck` in React.
+pub fn component_name(name: str) -> str {
+    let out = ""
+    for part in name.split("-") {
+        out.push(part[0..1].upper())
+        out.push(part[1..part.len()])
+    }
+    out
+}
+
+priv fn Shape.js(shape: Shape) -> str {
+    match shape {
+        .Circle { x, y, r } => "[\"circle\",{cx:${number(x)},cy:${number(y)},r:${number(r)}}]",
+        .Rect { x, y, w, h, r } => "[\"rect\",{x:${number(x)},y:${number(y)},width:${number(w)},height:${number(h)},rx:${number(r)}}]",
+        .Path { d } => "[\"path\",{d:\"$d\"}]",
+    }
+}
+
+priv fn js_list(shapes: [Shape]) -> str {
+    let each = [s.js() for s in shapes]
+    "[${std.text.join(each, ",")}]"
+}
+
+/// One export for each icon. The mark lets a bundler leave out the icons a page does not use.
+pub fn react_js(icons: [Icon]) -> str {
+    let out = REACT_HEAD.clone()
+    for i in icons {
+        out.push("export const ${component_name(i.name)} = /*#__PURE__*/ make(\"${i.name}\",\"${i.move_name}\",${js_list(i.lines)},${js_list(i.solids)},${js_list(i.heavies)})\n")
+    }
+    out
+}
+
+pub fn react_types(icons: [Icon]) -> str {
+    let out = TYPES_HEAD.clone()
+    for i in icons {
+        out.push("/** ${std.text.join(i.tags, ", ")} */\nexport declare const ${component_name(i.name)}: Icon\n")
+    }
+    out
+}
+
+pub fn package_json() -> str { PACKAGE_JSON.replace("VERSION", VERSION) }
+
+test "component names" {
+    assert component_name("bell") == "Bell"
+    assert component_name("circle-check") == "CircleCheck"
+    assert component_name("clock-3") == "Clock3"
+    assert component_name("dice-5") == "Dice5"
+}
+
+test "a component" {
+    let icons = [icon("a-b", "x").line(circle(12.0, 12.0, 9.0)).heavy(path("M1 2h3")).moves("draw")]
+    let js = react_js(icons)
+    assert js.contains("export const AB = /*#__PURE__*/ make(\"a-b\",\"draw\",[[\"circle\",{cx:12,cy:12,r:9}]],[],[[\"path\",{d:\"M1 2h3\"}]])")
+    assert react_types(icons).contains("export declare const AB: Icon")
+}

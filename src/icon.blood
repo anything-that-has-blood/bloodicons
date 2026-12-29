@@ -1,0 +1,143 @@
+/// What an icon is made of, and how it becomes SVG. All icons are drawn on a grid of 24 by 24.
+namespace bloodicons
+
+@derive(Copy)
+pub struct Point { pub x: f64, pub y: f64 }
+
+pub enum Shape {
+    Circle { x: f64, y: f64, r: f64 },
+    Rect { x: f64, y: f64, w: f64, h: f64, r: f64 },
+    /// The `d` of an SVG path.
+    Path { d: str },
+}
+
+/// `lines` are thin outlines. `solids` and `heavies` are the one part that acts: filled shapes and thicker lines.
+/// They take the text colour too, until a page gives them a colour of their own.
+/// `move_name` names a movement in src/motion.blood. It is empty for an icon that stays still.
+pub struct Icon {
+    pub name: str,
+    pub tags: Vec<str>,
+    pub lines: Vec<Shape>,
+    pub solids: Vec<Shape>,
+    pub heavies: Vec<Shape>,
+    pub move_name: str,
+}
+
+pub const LINE: str = "1.5"
+pub const HEAVY: str = "2.25"
+/// The colour of the solid part.
+pub const SOLID: str = "var(--bloodicons-solid, currentColor)"
+
+pub fn icon(name: str, tags: str) -> Icon {
+    Icon { name: name.clone(), tags: [t.trim().clone() for t in tags.split(",")], lines: [], solids: [], heavies: [], move_name: "" }
+}
+
+pub fn Icon.line(move icon: Icon, move shape: Shape) -> Icon {
+    icon.lines.push(move shape)
+    icon
+}
+
+pub fn Icon.solid(move icon: Icon, move shape: Shape) -> Icon {
+    icon.solids.push(move shape)
+    icon
+}
+
+pub fn Icon.heavy(move icon: Icon, move shape: Shape) -> Icon {
+    icon.heavies.push(move shape)
+    icon
+}
+
+/// How the icon moves when a page asks for it. See src/motion.blood.
+pub fn Icon.moves(move icon: Icon, name: str) -> Icon {
+    icon.move_name = name.clone()
+    icon
+}
+
+pub fn at(x: f64, y: f64) -> Point { Point { x, y } }
+pub fn circle(x: f64, y: f64, r: f64) -> Shape { Shape.Circle { x, y, r } }
+pub fn rect(x: f64, y: f64, w: f64, h: f64, r: f64) -> Shape { Shape.Rect { x, y, w, h, r } }
+pub fn path(d: str) -> Shape { Shape.Path { d: d.clone() } }
+
+/// A closed shape through these points. Every corner is rounded, beginning `r` before it.
+pub fn rounded(points: [Point], r: f64) -> Shape {
+    let d = ""
+    let n = points.len()
+    for i in 0..n {
+        let p = points[i]
+        let a = toward(p, points[(i + n - 1) % n], r)
+        let b = toward(p, points[(i + 1) % n], r)
+        d.push(if i == 0 { "M" } else { "L" })
+        d.push("${pair(a)}Q${pair(p)} ${pair(b)}")
+    }
+    d.push("Z")
+    Shape.Path { d }
+}
+
+/// A star with five points. `inner` is where the points meet.
+pub fn star(x: f64, y: f64, outer: f64, inner: f64, r: f64) -> Shape { burst(x, y, outer, inner, 5, r) }
+
+/// A seal: a round shape with `count` soft points between `outer` and `inner`.
+pub fn burst(x: f64, y: f64, outer: f64, inner: f64, count: u64, r: f64) -> Shape {
+    let points: Vec<Point> = []
+    for i in 0..count * 2 {
+        let turn = i.to_f64() * 3.141592653589793 / count.to_f64()
+        let far = if i % 2 == 0 { outer } else { inner }
+        points.push(at(x + far * std.f64.sin(turn), y - far * std.f64.cos(turn)))
+    }
+    rounded(points, r)
+}
+
+priv fn toward(from: Point, to: Point, far: f64) -> Point {
+    let k = far / std.f64.hypot(to.x - from.x, to.y - from.y)
+    at(from.x + (to.x - from.x) * k, from.y + (to.y - from.y) * k)
+}
+
+priv fn pair(p: Point) -> str { "${number(p.x)} ${number(p.y)}" }
+
+/// At most two decimals, and none that say nothing: `12`, `4.5`, `-0.25`.
+pub fn number(n: f64) -> str {
+    let hundredths = std.f64.round(if n < 0.0 { 0.0 - n } else { n } * 100.0).to_u64()
+    let sign = if n < 0.0 && hundredths > 0 { "-" } else { "" }
+    let whole = hundredths / 100
+    let rest = hundredths % 100
+    if rest == 0 {
+        "$sign$whole"
+    } else if rest % 10 == 0 {
+        "$sign$whole.${rest / 10}"
+    } else if rest < 10 {
+        "$sign$whole.0$rest"
+    } else {
+        "$sign$whole.$rest"
+    }
+}
+
+priv fn Shape.svg(shape: Shape, extra: str) -> str {
+    match shape {
+        .Circle { x, y, r } => "<circle$extra cx=\"${number(x)}\" cy=\"${number(y)}\" r=\"${number(r)}\"/>",
+        .Rect { x, y, w, h, r } => "<rect$extra x=\"${number(x)}\" y=\"${number(y)}\" width=\"${number(w)}\" height=\"${number(h)}\" rx=\"${number(r)}\"/>",
+        .Path { d } => "<path$extra d=\"$d\"/>",
+    }
+}
+
+/// The elements inside the `svg` element.
+pub fn Icon.elements(icon: Icon) -> Vec<str> {
+    let out: Vec<str> = []
+    for s in icon.lines {
+        out.push(s.svg(""))
+    }
+    for s in icon.solids {
+        out.push(s.svg(" class=\"solid\" fill=\"$SOLID\" stroke=\"none\""))
+    }
+    // The line is drawn along its length, which counts as 100 whatever it is.
+    let drawn = if icon.move_name == "draw" { " pathLength=\"100\"" } else { "" }
+    for s in icon.heavies {
+        out.push(s.svg("$drawn class=\"solid\" stroke=\"$SOLID\" stroke-width=\"$HEAVY\""))
+    }
+    out
+}
+
+/// The whole file.
+pub fn Icon.svg(icon: Icon) -> str {
+    let inside = std.text.join(icon.elements(), "\n  ")
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"$LINE\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  $inside\n</svg>\n"
+}

@@ -1,0 +1,114 @@
+/// The command line.
+namespace bloodicons
+
+priv struct Group { name: str, icons: Vec<Icon> }
+
+/// All icons, by category.
+priv fn groups() -> Vec<Group> {
+    [
+        Group { name: "arrows", icons: arrows_icons() },
+        Group { name: "communication", icons: communication_icons() },
+        Group { name: "devices", icons: devices_icons() },
+        Group { name: "files", icons: files_icons() },
+        Group { name: "interface", icons: interface_icons() },
+        Group { name: "media", icons: media_icons() },
+        Group { name: "people", icons: people_icons() },
+        Group { name: "everyday", icons: everyday_icons() },
+        Group { name: "security", icons: security_icons() },
+        Group { name: "shopping", icons: shopping_icons() },
+        Group { name: "text", icons: text_icons() },
+        Group { name: "nature", icons: nature_icons() },
+    ]
+}
+
+/// Writes svg/NAME.svg for every icon, the list and movements for the page in site/, and the npm package in dist/.
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.len() != 1 {
+            std.sys.Stdio.eprintln("bloodicons FOLDER   writes svg/, site/ and dist/ in this folder")
+            return 1
+        }
+        try { write_all(args[0])? } catch {
+            _ => {
+                std.sys.Stdio.eprintln("cannot write to ${args[0]}")
+                return 1
+            }
+        }
+        0
+    }
+}
+
+priv fn write_all(root: str) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Fs.make_dir_all("$root/svg")?
+    std.sys.Fs.make_dir_all("$root/site")?
+    std.sys.Fs.make_dir_all("$root/dist/svg")?
+    let list: Vec<str> = []
+    let tags: Vec<str> = []
+    let all: Vec<Icon> = []
+    for group in groups() {
+        for icon in group.icons {
+            std.sys.write_text("$root/svg/${icon.name}.svg", icon.svg())?
+            std.sys.write_text("$root/dist/svg/${icon.name}.svg", icon.svg())?
+            let words = std.json.encode(std.text.join(icon.tags, ", "))
+            let body = std.json.encode(std.text.join(icon.elements(), ""))
+            list.push("{n:\"${icon.name}\",c:\"${group.name}\",t:$words,m:\"${icon.move_name}\",b:$body}")
+            tags.push("  \"${icon.name}\": $words")
+            all.push(icon.clone())
+        }
+    }
+    std.sys.write_text("$root/site/icons.js", "// Written by bloodicons.\nconst ICONS=[\n${std.text.join(list, ",\n")}\n]\n")?
+    std.sys.write_text("$root/site/motion.css", MOTION_CSS)?
+    std.sys.write_text("$root/dist/motion.css", MOTION_CSS)?
+    std.sys.write_text("$root/dist/index.js", react_js(all))?
+    std.sys.write_text("$root/dist/index.d.ts", react_types(all))?
+    std.sys.write_text("$root/dist/package.json", package_json())?
+    std.sys.write_text("$root/dist/tags.json", "{\n${std.text.join(tags, ",\n")}\n}\n")?
+    std.sys.Stdio.eprintln("${list.len()} icons")
+}
+
+test "every icon has its own name, tags and a drawing" {
+    let seen: Vec<str> = []
+    for group in groups() {
+        for icon in group.icons {
+            assert !seen.contains(icon.name)
+            seen.push(icon.name.clone())
+            assert icon.tags.len() > 0 && icon.tags[0] != ""
+            assert icon.elements().len() > 0
+        }
+    }
+    assert seen.len() > 400
+}
+
+test "every movement is known and has something to move" {
+    let moves: Vec<str> = ["spin", "turn", "ring", "draw", "up", "down", "left", "right", "out", "lift", "blink", "type", "pop"]
+    for group in groups() {
+        for icon in group.icons {
+            let m = icon.move_name.clone()
+            if m == "" || m == "spin" || m == "turn" || m == "ring" {
+                continue
+            }
+            assert moves.contains(m)
+            assert icon.solids.len() + icon.heavies.len() > 0
+            // Only a line can be drawn.
+            assert m != "draw" || icon.heavies.len() > 0
+        }
+    }
+}
+
+test "numbers are short" {
+    assert number(12.0) == "12"
+    assert number(4.5) == "4.5"
+    assert number(1.05) == "1.05"
+    assert number(-0.25) == "-0.25"
+    assert number(-0.001) == "0"
+}
+
+test "an icon becomes SVG" {
+    let i = icon("dot", "a, b c").line(circle(12.0, 12.0, 9.0)).solid(rect(1.0, 2.0, 3.0, 4.5, 1.0)).heavy(path("M1 2h3"))
+    assert i.tags == ["a", "b c"]
+    let e = i.elements()
+    assert e[0] == "<circle cx=\"12\" cy=\"12\" r=\"9\"/>"
+    assert e[1].contains("fill=\"var(--bloodicons-solid, currentColor)\"") && e[1].contains("height=\"4.5\"")
+    assert e[2].contains("stroke-width=\"2.25\"") && e[2].contains("d=\"M1 2h3\"")
+}
