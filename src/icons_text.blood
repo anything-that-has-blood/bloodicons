@@ -3,8 +3,21 @@ namespace bloodicons
 
 pub fn text_icons() -> Vec<Icon> {
     [
+        // `align-left` and its like are the names that Lucide had before `text-align-start`. Many projects still use them.
+        icon("align-center", "text, middle, paragraph")
+            .line(path("M4 6h16M7.5 12h9M5.5 18h13")),
+        icon("align-justify", "text, paragraph, both edges")
+            .line(path("M4 6h16M4 12h16M4 18h16")),
+        icon("align-left", "text, paragraph")
+            .line(path("M4 6h16M4 12h9M4 18h13")),
+        icon("align-right", "text, paragraph")
+            .line(path("M4 6h16M11 12h9M7 18h13")),
         icon("asterisk", "star, required")
             .line(path("M12 5v14M5.9 8.5l12.2 7M18.1 8.5l-12.2 7")),
+        icon("baseline", "font, text, line")
+            .line(path("M6.5 16 11.3 4.5a.75.75 0 0 1 1.4 0L17.5 16M8.4 11.75h7.2"))
+            .heavy(path("M4.5 20.25h15"))
+            .moves("draw"),
         icon("bold", "strong, font")
             .heavy(path("M7 5h5.75a3.5 3.5 0 0 1 0 7H7ZM7 12h7a3.5 3.5 0 0 1 0 7H7Z")),
         icon("brackets", "code, array")
@@ -57,6 +70,10 @@ pub fn text_icons() -> Vec<Icon> {
         icon("regex", "pattern, code, search")
             .line(path("M16 4v8.5M12.3 6.1l7.4 4.25M12.3 10.35 19.7 6.1"))
             .solid(rect(4.0, 14.0, 5.5, 5.5, 1.5)),
+        icon("remove-formatting", "clear, plain, font, text")
+            .line(path("M4.5 7V5h14v2M12 5 8.5 19M6 19h5"))
+            .heavy(path("M15.25 15.25l4.5 4.5M19.75 15.25l-4.5 4.5"))
+            .moves("draw"),
         icon("sigma", "sum, total")
             .line(path("M17.5 7V4.5h-11l6 7.5-6 7.5h11V17")),
         icon("slash", "divide, path")

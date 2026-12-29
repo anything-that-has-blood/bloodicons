@@ -47,7 +47,8 @@ priv fn part(title: str, text: str, codes: [str]) -> str {
 priv fn use_page() -> str {
     let parts: Vec<str> = [
         part("React", "Install the package, then import the icons you need. The others stay out of your bundle.", ["npm install $REPOSITORY/releases/download/v$VERSION/bloodicons-$VERSION.tgz", "import { Trash2 } from \"bloodicons\"\nimport \"bloodicons/motion.css\"\n\n<Trash2 size={24} solid=\"crimson\" motion=\"hover\" />"]),
-        part("Without React", "Copy an SVG from this site into your HTML. In an img element it cannot take your colours.", ["<link rel=\"stylesheet\" href=\"$SITE/motion.css\">\n\n<svg class=\"bloodicons\" data-move=\"ring\" data-motion=\"hover\">…</svg>"]),
+        part("Other frameworks", "The same package has every icon as plain data: a list of tags with their SVG attributes. It imports nothing.", ["import { Bell } from \"bloodicons/nodes\"\n\n// [[\"path\", { d: \"…\" }], …]"]),
+        part("Plain HTML", "Copy an SVG from this site into your HTML. In an img element it cannot take your colours.", ["<link rel=\"stylesheet\" href=\"$SITE/motion.css\">\n\n<svg class=\"bloodicons\" data-move=\"ring\" data-motion=\"hover\">…</svg>"]),
         part("Colour", "Icons take the text colour, in light and dark. The solid part can have a colour of its own, for one icon or a whole page.", [":root { --bloodicons-solid: crimson }"]),
         part("Movement", "Plays on hover, always or once. Hover also works on the button or link around the icon. With reduced motion, only loaders move, slowly.", ["<LoaderCircle title=\"Loading\" />"]),
     ]

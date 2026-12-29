@@ -42,6 +42,8 @@ priv fn write_all(root: str) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys
     std.sys.write_text("$root/dist/motion.css", MOTION_CSS)?
     std.sys.write_text("$root/dist/index.js", react_js(all))?
     std.sys.write_text("$root/dist/index.d.ts", react_types(all))?
+    std.sys.write_text("$root/dist/nodes.js", nodes_js(all))?
+    std.sys.write_text("$root/dist/nodes.d.ts", nodes_types(all))?
     std.sys.write_text("$root/dist/package.json", package_json())?
     std.sys.write_text("$root/dist/tags.json", "{\n${std.text.join(tags, ",\n")}\n}\n")?
     std.sys.Stdio.eprintln("${all.len()} icons")

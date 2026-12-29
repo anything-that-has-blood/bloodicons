@@ -8,6 +8,38 @@ pub fn interface_icons() -> Vec<Icon> {
             .line(path("M6.3 18.9 4.5 20.75M17.7 18.9l1.8 1.85M3 6.5l3-2.75M21 6.5l-3-2.75"))
             .heavy(path("M12 9v4l2.5 1.75"))
             .moves("ring"),
+        icon("align-center-horizontal", "middle, arrange, position")
+            .line(rect(4.75, 4.0, 5.5, 16.0, 2.0))
+            .line(rect(13.75, 7.0, 5.5, 10.0, 2.0))
+            .line(path("M2.75 12h2M10.25 12h3.5M19.25 12h2")),
+        icon("align-center-vertical", "middle, arrange, position")
+            .line(rect(4.0, 4.75, 16.0, 5.5, 2.0))
+            .line(rect(7.0, 13.75, 10.0, 5.5, 2.0))
+            .line(path("M12 2.75v2M12 10.25v3.5M12 19.25v2")),
+        icon("align-end-horizontal", "bottom edge, arrange, position")
+            .line(rect(4.75, 3.5, 5.5, 13.5, 2.0))
+            .line(rect(13.75, 9.0, 5.5, 8.0, 2.0))
+            .heavy(path("M3.5 20.5h17")),
+        icon("align-end-vertical", "right edge, arrange, position")
+            .line(rect(3.5, 4.75, 13.5, 5.5, 2.0))
+            .line(rect(9.0, 13.75, 8.0, 5.5, 2.0))
+            .heavy(path("M20.5 3.5v17")),
+        icon("align-horizontal-space-between", "distribute, gap, arrange")
+            .line(path("M3.5 3.5v17M20.5 3.5v17"))
+            .line(path("M3.5 6h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3M20.5 8h-3a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h3"))
+            .solid(circle(12.0, 12.0, 1.4)),
+        icon("align-start-horizontal", "top edge, arrange, position")
+            .line(rect(4.75, 7.0, 5.5, 13.5, 2.0))
+            .line(rect(13.75, 7.0, 5.5, 8.0, 2.0))
+            .heavy(path("M3.5 3.5h17")),
+        icon("align-start-vertical", "left edge, arrange, position")
+            .line(rect(7.0, 4.75, 13.5, 5.5, 2.0))
+            .line(rect(7.0, 13.75, 8.0, 5.5, 2.0))
+            .heavy(path("M3.5 3.5v17")),
+        icon("align-vertical-space-between", "distribute, gap, arrange")
+            .line(path("M3.5 3.5h17M3.5 20.5h17"))
+            .line(path("M6 3.5v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-3M8 20.5v-3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"))
+            .solid(circle(12.0, 12.0, 1.4)),
         icon("app-window", "browser, program")
             .line(rect(3.0, 4.0, 18.0, 16.0, 3.5))
             .line(path("M3 9.5h18"))
@@ -56,6 +88,11 @@ pub fn interface_icons() -> Vec<Icon> {
             .line(path("M5.5 6A3 3 0 0 1 8.5 3h7a3 3 0 0 1 3 3v13.5c0 1-1.1 1.5-1.9.9L12 17l-4.6 3.4c-.8.6-1.9.1-1.9-.9Z"))
             .heavy(path("M12 7v5.5M9.25 9.75h5.5"))
             .moves("pop"),
+        icon("cable", "connect, plug, wire")
+            .line(path("M3 6.75h6.5v1a3.25 3.25 0 0 1-6.5 0ZM14.5 17.25H21v-1a3.25 3.25 0 0 0-6.5 0Z"))
+            .line(path("M6.25 11v6.5a2.87 2.87 0 0 0 5.75 0v-11a2.87 2.87 0 0 1 5.75 0V13"))
+            .line(path("M16 17.25v3.5M19.5 17.25v3.5"))
+            .heavy(path("M4.5 3.25v2.5M8 3.25v2.5")),
         icon("calendar", "date, event, schedule")
             .line(rect(3.0, 4.5, 18.0, 16.5, 3.5))
             .line(path("M8 2.5V6M16 2.5V6M3 9.75h18"))
@@ -258,6 +295,9 @@ pub fn interface_icons() -> Vec<Icon> {
         icon("layers", "stack, levels")
             .line(rounded([at(12.0, 3.0), at(21.0, 8.0), at(12.0, 13.0), at(3.0, 8.0)], 1.5))
             .line(path("M3.5 12.5l7 3.9a3 3 0 0 0 3 0l7-3.9M3.5 16.5l7 3.9a3 3 0 0 0 3 0l7-3.9")),
+        icon("layers-2", "stack, levels")
+            .line(rounded([at(12.0, 4.0), at(21.0, 9.25), at(12.0, 14.5), at(3.0, 9.25)], 1.5))
+            .line(path("M3.5 14.75l7 4.1a3 3 0 0 0 3 0l7-4.1")),
         icon("layout-dashboard", "widgets, overview")
             .line(rect(3.5, 3.5, 7.0, 9.0, 2.0))
             .line(rect(13.5, 11.5, 7.0, 9.0, 2.0))
@@ -273,6 +313,14 @@ pub fn interface_icons() -> Vec<Icon> {
             .line(rect(3.5, 13.5, 6.5, 6.5, 2.0))
             .line(path("M13.5 9.25H18M13.5 18.75H18"))
             .heavy(path("M13.5 5.5h7M13.5 15h7")),
+        icon("layout-template", "page, wireframe, sections")
+            .line(rect(3.5, 3.5, 17.0, 7.0, 2.0))
+            .line(rect(3.5, 13.5, 9.0, 7.0, 2.0))
+            .solid(rect(15.5, 13.5, 5.0, 7.0, 1.75)),
+        icon("library-big", "books, collection, shelf")
+            .line(rect(3.0, 3.5, 7.5, 17.0, 2.0))
+            .line(path("M6.75 3.5v17"))
+            .solid(path("M14.19 4.8L15.37 4.41A1.25 1.25 0 0 1 16.95 5.2L21.15 17.81A1.25 1.25 0 0 1 20.36 19.4L19.18 19.8A1.25 1.25 0 0 1 17.6 19L13.4 6.39A1.25 1.25 0 0 1 14.19 4.8Z")),
         icon("life-buoy", "help, support")
             .line(circle(12.0, 12.0, 9.0))
             .line(circle(12.0, 12.0, 3.75))
@@ -399,6 +447,10 @@ pub fn interface_icons() -> Vec<Icon> {
             .solid(path("M3.3 19.9 4.35 15.5 8.5 19.65 4.1 20.7a.7.7 0 0 1-.8-.8Z"))
             .heavy(path("M13.5 20.25H20"))
             .moves("draw"),
+        icon("pen-tool", "vector, draw, path, bezier")
+            .line(path("M4.2 4.2 9.2 5.6 15 7.4a3 3 0 0 1 2.05 2.35l.7 4L13.75 17.75l-4-.7A3 3 0 0 1 7.4 15L5.6 9.2ZM4.2 4.2l5.6 5.6"))
+            .line(path("M17.75 13.75l2.4 2.4a1.4 1.4 0 0 1 0 2l-2 2a1.4 1.4 0 0 1-2 0l-2.4-2.4"))
+            .solid(circle(11.1, 11.1, 1.8)),
         icon("pencil", "edit, write, change")
             .line(path("M4.25 19.75l1-4.25L15.7 5.05a2.3 2.3 0 0 1 3.25 3.25L8.5 18.75Z"))
             .solid(path("M3.3 19.9 4.35 15.5 8.5 19.65 4.1 20.7a.7.7 0 0 1-.8-.8Z")),
@@ -515,6 +567,9 @@ pub fn interface_icons() -> Vec<Icon> {
             .line(rect(3.5, 3.5, 17.0, 17.0, 4.0))
             .heavy(path("M12 8.25v7.5M8.25 12h7.5"))
             .moves("pop"),
+        icon("square-round-corner", "radius, border")
+            .line(path("M9 3.5H7.5a4 4 0 0 0-4 4v9a4 4 0 0 0 4 4h9a4 4 0 0 0 4-4V15"))
+            .heavy(path("M13 3.5h.5a7 7 0 0 1 7 7v.5")),
         icon("square-x", "close, remove")
             .line(rect(3.5, 3.5, 17.0, 17.0, 4.0))
             .heavy(path("M9.25 9.25l5.5 5.5M14.75 9.25l-5.5 5.5"))
@@ -527,6 +582,10 @@ pub fn interface_icons() -> Vec<Icon> {
             .line(star(12.0, 12.6, 9.6, 4.9, 1.6))
             .heavy(path("M4 4l16 16"))
             .moves("draw"),
+        icon("swatch-book", "colours, palette, values, theme")
+            .line(path("M3.5 5.5a2 2 0 0 1 2-2h3.5a2 2 0 0 1 2 2V16.75a3.75 3.75 0 0 1-7.5 0Z"))
+            .line(path("M11 8.1l1.9-1.9a2 2 0 0 1 2.83 0l2.3 2.3a2 2 0 0 1 0 2.83L9.9 19.45M16.2 13.2h2.3a2 2 0 0 1 2 2v3.3a2 2 0 0 1-2 2H7.25"))
+            .solid(circle(7.25, 16.75, 1.4)),
         icon("table", "grid, data, cells")
             .line(rect(3.0, 4.0, 18.0, 16.0, 3.5))
             .line(path("M3 9.5h18M3 14.75h18M11 9.5V20")),

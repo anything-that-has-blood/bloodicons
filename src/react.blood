@@ -1,7 +1,7 @@
-/// The npm package: React components, types, plain SVG and the movements.
+/// The npm package: React components, the same icons as plain data, and their types.
 namespace bloodicons
 
-pub const VERSION: str = "0.1.1"
+pub const VERSION: str = "0.2.0"
 
 priv const REACT_HEAD: str = r#"// Written by bloodicons.
 import { createElement as h, forwardRef } from "react"
@@ -62,12 +62,14 @@ priv const PACKAGE_JSON: str = r#"{
   "sideEffects": ["*.css"],
   "exports": {
     ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./nodes": { "types": "./nodes.d.ts", "default": "./nodes.js" },
     "./motion.css": "./motion.css",
     "./tags.json": "./tags.json",
     "./svg/*": "./svg/*",
     "./package.json": "./package.json"
   },
-  "peerDependencies": { "react": ">=18" }
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } }
 }
 "#
 
@@ -81,16 +83,17 @@ pub fn component_name(name: str) -> str {
     out
 }
 
-priv fn Shape.js(shape: Shape) -> str {
+/// The tag, and the attributes as they are in an object of JavaScript. `extra` comes before them.
+priv fn Shape.js(shape: Shape, extra: str) -> str {
     match shape {
-        .Circle { x, y, r } => "[\"circle\",{cx:${number(x)},cy:${number(y)},r:${number(r)}}]",
-        .Rect { x, y, w, h, r } => "[\"rect\",{x:${number(x)},y:${number(y)},width:${number(w)},height:${number(h)},rx:${number(r)}}]",
-        .Path { d } => "[\"path\",{d:\"$d\"}]",
+        .Circle { x, y, r } => "[\"circle\",{${extra}cx:${number(x)},cy:${number(y)},r:${number(r)}}]",
+        .Rect { x, y, w, h, r } => "[\"rect\",{${extra}x:${number(x)},y:${number(y)},width:${number(w)},height:${number(h)},rx:${number(r)}}]",
+        .Path { d } => "[\"path\",{${extra}d:\"$d\"}]",
     }
 }
 
 priv fn js_list(shapes: [Shape]) -> str {
-    let each = [s.js() for s in shapes]
+    let each = [s.js("") for s in shapes]
     "[${std.text.join(each, ",")}]"
 }
 
@@ -111,6 +114,37 @@ pub fn react_types(icons: [Icon]) -> str {
     out
 }
 
+priv const NODES_TYPES: str = r#"// Written by bloodicons.
+/** What is inside the `svg` element of an icon: tags with their attributes, named as in SVG. */
+export type IconNode = readonly (readonly [tag: "path" | "circle" | "rect", attributes: Readonly<Record<string, string | number>>])[]
+
+"#
+
+/// The icons as data that needs no library, with the names of the React components.
+pub fn nodes_js(icons: [Icon]) -> str {
+    let out = "// Written by bloodicons.\n"
+    for i in icons {
+        let parts = [s.js("") for s in i.lines]
+        for s in i.solids {
+            parts.push(s.js("class:\"solid\",fill:\"$SOLID\",stroke:\"none\","))
+        }
+        let drawn = if i.move_name == "draw" { "pathLength:100," } else { "" }
+        for s in i.heavies {
+            parts.push(s.js("class:\"solid\",stroke:\"$SOLID\",\"stroke-width\":$HEAVY,$drawn"))
+        }
+        out.push("export const ${component_name(i.name)} = [${std.text.join(parts, ",")}]\n")
+    }
+    out
+}
+
+pub fn nodes_types(icons: [Icon]) -> str {
+    let out = NODES_TYPES.clone()
+    for i in icons {
+        out.push("/** ${std.text.join(i.tags, ", ")} */\nexport declare const ${component_name(i.name)}: IconNode\n")
+    }
+    out
+}
+
 pub fn package_json() -> str { PACKAGE_JSON.replace("VERSION", VERSION) }
 
 test "component names" {
@@ -125,4 +159,13 @@ test "a component" {
     let js = react_js(icons)
     assert js.contains("export const AB = /*#__PURE__*/ make(\"a-b\",\"draw\",[[\"circle\",{cx:12,cy:12,r:9}]],[],[[\"path\",{d:\"M1 2h3\"}]])")
     assert react_types(icons).contains("export declare const AB: Icon")
+}
+
+test "an icon as data" {
+    let icons = [icon("a-b", "x").line(circle(12.0, 12.0, 9.0)).solid(circle(1.0, 2.0, 3.0)).heavy(path("M1 2h3"))]
+    let js = nodes_js(icons)
+    assert js.contains("export const AB = [[\"circle\",{cx:12,cy:12,r:9}],[\"circle\",{class:\"solid\",fill:\"var(--bloodicons-solid, currentColor)\",stroke:\"none\",cx:1,cy:2,r:3}],")
+    assert js.contains("[\"path\",{class:\"solid\",stroke:\"var(--bloodicons-solid, currentColor)\",\"stroke-width\":2.25,d:\"M1 2h3\"}]]")
+    assert !js.contains("import")
+    assert nodes_types(icons).contains("export declare const AB: IconNode")
 }

@@ -1,20 +1,20 @@
 <a href="https://anything-that-has-blood.github.io/bloodicons/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/anything-that-has-blood/bloodicons/main/docs/hero-dark.png">
-    <img src="https://raw.githubusercontent.com/anything-that-has-blood/bloodicons/main/docs/hero.png" alt="Bloodicons: one thin line, one solid part. 613 icons for the web.">
+    <img src="https://raw.githubusercontent.com/anything-that-has-blood/bloodicons/main/docs/hero.png" alt="Bloodicons: one thin line, one solid part. 638 icons for the web.">
   </picture>
 </a>
 
 # Bloodicons
 
-613 line icons for the web, as React components and plain SVG. They follow your text colour. The solid part can have a colour of its own, and in 246 icons it moves.
+638 line icons for the web, as React components and plain SVG. They follow your text colour. The solid part can have a colour of its own, and in 251 icons it moves.
 
 **[Browse the icons](https://anything-that-has-blood.github.io/bloodicons/)**: search, set colour and movement, copy the code.
 
 ## Install
 
 ```sh
-npm install https://github.com/anything-that-has-blood/bloodicons/releases/download/v0.1.1/bloodicons-0.1.1.tgz
+npm install https://github.com/anything-that-has-blood/bloodicons/releases/download/v0.2.0/bloodicons-0.2.0.tgz
 ```
 
 ## React
@@ -37,6 +37,27 @@ import "bloodicons/motion.css" // only for movement
 | `title` | | name for screen readers; without it they skip the icon |
 
 All other props go to the `svg`. Bundlers leave out the icons you do not import. Types are included.
+
+## Other frameworks
+
+`bloodicons/nodes` has the same icons as plain data and imports nothing. Each is a list of tags with their attributes, named as in SVG. In Solid:
+
+```jsx
+import { For } from "solid-js"
+import { Dynamic } from "solid-js/web"
+import { Bell } from "bloodicons/nodes"
+
+const Icon = props => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <For each={props.node}>{([tag, attributes]) => <Dynamic component={tag} {...attributes} />}</For>
+  </svg>
+)
+
+<Icon node={Bell} />
+```
+
+The type of such a list is `IconNode`.
 
 ## Plain SVG
 

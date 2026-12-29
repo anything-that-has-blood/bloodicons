@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="3.5" width="7.5" height="17" rx="2"/>
+  <path d="M6.75 3.5v17"/>
+  <path class="solid" fill="var(--bloodicons-solid, currentColor)" stroke="none" d="M14.19 4.8L15.37 4.41A1.25 1.25 0 0 1 16.95 5.2L21.15 17.81A1.25 1.25 0 0 1 20.36 19.4L19.18 19.8A1.25 1.25 0 0 1 17.6 19L13.4 6.39A1.25 1.25 0 0 1 14.19 4.8Z"/>
+</svg>
